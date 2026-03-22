@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hi-Lo Pulley Cable Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Hi-Lo Pulley Cable Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Hi-Lo Pulley Cable Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for hi-lo pulley cable exercises
+    const exercises = [
+      {
+        "id": "1801",
+        "externalResourceId": 18001,
+        "name": "Cable Face Pull",
+        "imageUrl": "https://app-media.fitbod.me/v2/138/images/landscape/0_960x540.jpg",
+        "description": "The Cable Face Pull is an isolation exercise that targets the rear deltoids and traps. Pulling the cable toward the face with a high pulley strengthens the upper back and improves shoulder stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-face-pull",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders", "traps"]
+      },
+      {
+        "id": "1802",
+        "externalResourceId": 18002,
+        "name": "Cable Lateral Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/65/images/landscape/0_960x540.jpg",
+        "description": "The Cable Lateral Raise is an isolation exercise that targets the lateral deltoids. Raising the cable from a low pulley builds shoulder width and strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-lateral-raise",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 58,
+            "name": "Single Handle",
+            "id": "59",
+            "imageUrl": "https://equipment-pngs.fitbod.me/58.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "1803",
+        "externalResourceId": 18003,
+        "name": "Cable Crunch",
+        "imageUrl": "https://app-media.fitbod.me/v2/62/images/landscape/0_960x540.jpg",
+        "description": "The Cable Crunch is an isolation exercise that targets the abs. Pulling the cable downward while kneeling strengthens the core and enhances abdominal definition, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-crunch",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "1804",
+        "externalResourceId": 18004,
+        "name": "Shotgun Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/307/images/landscape/0_960x540.jpg",
+        "description": "The Shotgun Row is a compound exercise that targets the lats and upper back. Pulling the cable with a low pulley in a dynamic rowing motion builds back strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "shotgun-row",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 58,
+            "name": "Single Handle",
+            "id": "59",
+            "imageUrl": "https://equipment-pngs.fitbod.me/58.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "1805",
+        "externalResourceId": 18005,
+        "name": "Cable Hip Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/174/images/landscape/0_960x540.jpg",
+        "description": "The Cable Hip Extension is an isolation exercise that targets the glutes. Extending the hip backward with a low pulley strengthens the posterior chain, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-hip-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 61,
+            "name": "Ankle Strap",
+            "id": "62",
+            "imageUrl": "https://equipment-pngs.fitbod.me/61.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      },
+      {
+        "id": "1806",
+        "externalResourceId": 18006,
+        "name": "Cable Pull-Through",
+        "imageUrl": "https://app-media.fitbod.me/v2/231/images/landscape/0_960x540.jpg",
+        "description": "The Cable Pull-Through is a compound exercise that targets the glutes and hamstrings. Pulling the cable through the legs with a low pulley builds posterior chain strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-pull-through",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "hamstrings"]
+      },
+      {
+        "id": "1807",
+        "externalResourceId": 18007,
+        "name": "Cable Wood Chop",
+        "imageUrl": "https://app-media.fitbod.me/v2/79/images/landscape/0_960x540.jpg",
+        "description": "The Cable Wood Chop is a dynamic compound exercise that targets the obliques and core. Rotating the torso while pulling the cable diagonally builds rotational strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-wood-chop",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 58,
+            "name": "Single Handle",
+            "id": "59",
+            "imageUrl": "https://equipment-pngs.fitbod.me/58.png"
+          }
+        ],
+        "primaryMuscleGroups": ["obliques", "core"]
+      },
+      {
+        "id": "1808",
+        "externalResourceId": 18008,
+        "name": "Single-Arm Cable Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/224/images/landscape/0_960x540.jpg",
+        "description": "The Single-Arm Cable Biceps Curl is an isolation exercise that targets the biceps. Curling the cable with one arm at a time enhances arm strength and corrects imbalances, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-arm-cable-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 58,
+            "name": "Single Handle",
+            "id": "59",
+            "imageUrl": "https://equipment-pngs.fitbod.me/58.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "1809",
+        "externalResourceId": 18009,
+        "name": "Cable Upright Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/78/images/landscape/0_960x540.jpg",
+        "description": "The Cable Upright Row is a compound exercise that targets the traps and deltoids. Pulling the cable upward with a high pulley builds upper body strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-upright-row",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 59,
+            "name": "Straight Bar",
+            "id": "60",
+            "imageUrl": "https://equipment-pngs.fitbod.me/59.png"
+          }
+        ],
+        "primaryMuscleGroups": ["traps", "shoulders"]
+      },
+      {
+        "id": "1810",
+        "externalResourceId": 18010,
+        "name": "Single-Arm Cable Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/3103/images/landscape/0_960x540.jpg",
+        "description": "The Single-Arm Cable Press is a unilateral compound exercise that targets the chest and triceps. Pressing the cable forward with one arm enhances strength and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-arm-cable-press",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 58,
+            "name": "Single Handle",
+            "id": "59",
+            "imageUrl": "https://equipment-pngs.fitbod.me/58.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

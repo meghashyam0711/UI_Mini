@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quads Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Quads Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Quads Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for quads exercises
+    const exercises = [
+      {
+        "id": "601",
+        "externalResourceId": 6001,
+        "name": "Leg Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/217/images/landscape/0_960x540.jpg",
+        "description": "The Leg Extension is an isolation exercise that targets the quadriceps by extending the knees against resistance. Performed on a machine, it’s ideal for beginners focusing on quad strength and definition.",
+        "level": "beginner",
+        "slug": "leg-extension",
+        "equipment": [
+          {
+            "externalResourceId": 31,
+            "name": "Leg Extension Machine",
+            "id": "32",
+            "imageUrl": "https://equipment-pngs.fitbod.me/31.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "602",
+        "externalResourceId": 6002,
+        "name": "Leg Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/218/images/landscape/0_960x540.jpg",
+        "description": "The Leg Press is a compound exercise that targets the quads, glutes, and hamstrings. Using a leg press machine, it allows for heavy loading in a controlled environment, suitable for all levels.",
+        "level": "beginner",
+        "slug": "leg-press",
+        "equipment": [
+          {
+            "externalResourceId": 32,
+            "name": "Leg Press Machine",
+            "id": "33",
+            "imageUrl": "https://equipment-pngs.fitbod.me/32.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "603",
+        "externalResourceId": 6003,
+        "name": "Back Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/26/images/landscape/0_960x540.jpg",
+        "description": "The Back Squat is a compound exercise that heavily targets the quads, glutes, and core. The barbell placement on the upper back allows for significant loading, ideal for building lower body strength.",
+        "level": "intermediate",
+        "slug": "back-squat",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          },
+          {
+            "externalResourceId": 33,
+            "name": "Squat Rack",
+            "id": "34",
+            "imageUrl": "https://equipment-pngs.fitbod.me/33.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "604",
+        "externalResourceId": 6004,
+        "name": "Dumbbell Lunge",
+        "imageUrl": "https://app-media.fitbod.me/v2/115/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Lunge is a unilateral compound exercise that targets the quads, glutes, and hamstrings. It improves balance and coordination while allowing for flexible resistance with dumbbells.",
+        "level": "intermediate",
+        "slug": "dumbbell-lunge",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "605",
+        "externalResourceId": 6005,
+        "name": "Dumbbell Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/126/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Squat is a compound exercise that targets the quads, glutes, and core. Holding dumbbells provides a versatile alternative to barbell squats, suitable for various fitness levels.",
+        "level": "beginner",
+        "slug": "dumbbell-squat",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "606",
+        "externalResourceId": 6006,
+        "name": "Machine Leg Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/241/images/landscape/0_960x540.jpg",
+        "description": "The Machine Leg Press is a compound exercise that emphasizes the quads with a fixed-path motion. Its stability and adjustable resistance make it beginner-friendly for building lower body strength.",
+        "level": "beginner",
+        "slug": "machine-leg-press",
+        "equipment": [
+          {
+            "externalResourceId": 32,
+            "name": "Leg Press Machine",
+            "id": "33",
+            "imageUrl": "https://equipment-pngs.fitbod.me/32.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "607",
+        "externalResourceId": 6007,
+        "name": "Air Squats",
+        "imageUrl": "https://app-media.fitbod.me/v2/13/images/landscape/0_960x540.jpg",
+        "description": "Air Squats are a bodyweight compound exercise that target the quads, glutes, and core. Requiring no equipment, they’re perfect for beginners to build strength and improve squat mechanics.",
+        "level": "beginner",
+        "slug": "air-squats",
+        "equipment": [],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "608",
+        "externalResourceId": 6008,
+        "name": "Barbell Lunge",
+        "imageUrl": "https://app-media.fitbod.me/v2/37/images/landscape/0_960x540.jpg",
+        "description": "The Barbell Lunge is a compound exercise that targets the quads, glutes, and hamstrings. The barbell adds significant resistance, making it ideal for intermediate lifters aiming to enhance leg strength.",
+        "level": "intermediate",
+        "slug": "barbell-lunge",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "609",
+        "externalResourceId": 6009,
+        "name": "Dumbbell Squat to Shoulder Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/127/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Squat to Shoulder Press is a compound exercise that combines a quad-focused squat with an overhead press. It targets the quads, glutes, and shoulders, enhancing full-body strength and coordination.",
+        "level": "intermediate",
+        "slug": "dumbbell-squat-to-shoulder-press",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      },
+      {
+        "id": "610",
+        "externalResourceId": 6010,
+        "name": "Dumbbell Bulgarian Split Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/549/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Bulgarian Split Squat is a unilateral compound exercise that targets the quads and glutes. The elevated rear foot increases range of motion, challenging balance and strength.",
+        "level": "intermediate",
+        "slug": "dumbbell-bulgarian-split-squat",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

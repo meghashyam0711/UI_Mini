@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Loop Band Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Mini Loop Band Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Mini Loop Band Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for mini loop band exercises
+    const exercises = [
+      {
+        "id": "2401",
+        "externalResourceId": 24001,
+        "name": "Mini Loop Band Kneeling Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/611/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Kneeling Row is a compound exercise that targets the lats and upper back. Pulling the band toward the torso while kneeling strengthens the back and improves posture, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-kneeling-row",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2402",
+        "externalResourceId": 24002,
+        "name": "Mini Loop Band Glute Bridge",
+        "imageUrl": "https://app-media.fitbod.me/v2/568/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Glute Bridge is an isolation exercise that targets the glutes. Lifting the hips with the band around the thighs increases glute activation and strength, suitable for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-glute-bridge",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      },
+      {
+        "id": "2403",
+        "externalResourceId": 24003,
+        "name": "Mini Loop Band Fire Hydrant",
+        "imageUrl": "https://app-media.fitbod.me/v2/613/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Fire Hydrant is an isolation exercise that targets the glutes and abductors. Lifting the leg outward against the band’s resistance strengthens the hip muscles, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-fire-hydrant",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "abductors"]
+      },
+      {
+        "id": "2404",
+        "externalResourceId": 24004,
+        "name": "Mini Loop Band Single-Leg Romanian Deadlift with Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/619/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Single-Leg Romanian Deadlift with Row is a compound exercise that targets the hamstrings, glutes, and lats. Balancing on one leg while pulling the band enhances strength and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "mini-loop-band-single-leg-romanian-deadlift-with-row",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings", "glutes", "lats"]
+      },
+      {
+        "id": "2405",
+        "externalResourceId": 24005,
+        "name": "Mini Loop Band Glute Thrust",
+        "imageUrl": "https://app-media.fitbod.me/v2/569/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Glute Thrust is an isolation exercise that targets the glutes. Thrusting the hips upward with the band around the thighs maximizes glute engagement, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-glute-thrust",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      },
+      {
+        "id": "2406",
+        "externalResourceId": 24006,
+        "name": "Mini Loop Band Standing Hip Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/609/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Standing Hip Extension is an isolation exercise that targets the glutes. Extending the leg backward against the band’s resistance strengthens the glutes and improves hip stability, suitable for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-standing-hip-extension",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      },
+      {
+        "id": "2407",
+        "externalResourceId": 24007,
+        "name": "Mini Loop Band Triceps Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/615/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Triceps Press is an isolation exercise that targets the triceps. Pressing the band downward or overhead strengthens the triceps and enhances arm definition, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-triceps-press",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2408",
+        "externalResourceId": 24008,
+        "name": "Mini Loop Band Hip Thrust",
+        "imageUrl": "https://app-media.fitbod.me/v2/612/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Hip Thrust is an isolation exercise that targets the glutes and abductors. Thrusting the hips upward with the band around the knees enhances glute strength and lateral stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "mini-loop-band-hip-thrust",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "abductors"]
+      },
+      {
+        "id": "2409",
+        "externalResourceId": 24009,
+        "name": "Mini Loop Band Overhead Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/616/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Overhead Fly is an isolation exercise that targets the shoulders. Pulling the band apart overhead strengthens the deltoids and improves shoulder mobility, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "mini-loop-band-overhead-fly",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "2410",
+        "externalResourceId": 24010,
+        "name": "Mini Loop Band Lateral Walk",
+        "imageUrl": "https://app-media.fitbod.me/v2/572/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Lateral Walk is a dynamic exercise that targets the glutes and abductors. Stepping laterally against the band’s resistance strengthens the hips and improves lower body stability, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-lateral-walk",
+        "equipment": [
+          {
+            "externalResourceId": 65,
+            "name": "Mini Loop Band",
+            "id": "66",
+            "imageUrl": "https://equipment-pngs.fitbod.me/65.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "abductors"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

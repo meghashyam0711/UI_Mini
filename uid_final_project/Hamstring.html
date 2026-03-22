@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamstrings Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Hamstrings Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Hamstrings Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for hamstrings exercises
+    const exercises = [
+      {
+        "id": "301",
+        "externalResourceId": 3001,
+        "name": "Seated Leg Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/305/images/landscape/0_960x540.jpg",
+        "description": "The Seated Leg Curl is an isolation exercise that targets the hamstrings by flexing the knee against resistance. Performed on a machine, it provides a controlled motion, making it ideal for beginners aiming to build hamstring strength and definition.",
+        "level": "beginner",
+        "slug": "seated-leg-curl",
+        "equipment": [
+          {
+            "externalResourceId": 26,
+            "name": "Leg Curl Machine",
+            "id": "27",
+            "imageUrl": "https://equipment-pngs.fitbod.me/26.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "302",
+        "externalResourceId": 3002,
+        "name": "Dumbbell Romanian Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/110/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Romanian Deadlift is a compound exercise that emphasizes the hamstrings and glutes through a hip-hinge movement. Using dumbbells allows for a natural grip and balanced strength development, suitable for all fitness levels.",
+        "level": "intermediate",
+        "slug": "dumbbell-romanian-deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "303",
+        "externalResourceId": 3003,
+        "name": "Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/94/images/landscape/0_960x540.jpg",
+        "description": "The Deadlift is a compound exercise that targets the hamstrings, glutes, and lower back. This full-body lift builds strength and power, with the barbell allowing for heavy loads to maximize posterior chain development.",
+        "level": "intermediate",
+        "slug": "deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "304",
+        "externalResourceId": 3004,
+        "name": "Romanian Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/292/images/landscape/0_960x540.jpg",
+        "description": "The Romanian Deadlift is a compound exercise focusing on the hamstrings and glutes through a controlled hip hinge. It emphasizes the eccentric phase, promoting hamstring flexibility and strength with a barbell.",
+        "level": "intermediate",
+        "slug": "romanian-deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "305",
+        "externalResourceId": 3005,
+        "name": "Lying Hamstring Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/236/images/landscape/0_960x540.jpg",
+        "description": "The Lying Hamstring Curl is an isolation exercise that targets the hamstrings using a leg curl machine. Performed face-down, it isolates the knee flexion movement, making it effective for building hamstring size and strength.",
+        "level": "beginner",
+        "slug": "lying-hamstring-curl",
+        "equipment": [
+          {
+            "externalResourceId": 26,
+            "name": "Leg Curl Machine",
+            "id": "27",
+            "imageUrl": "https://equipment-pngs.fitbod.me/26.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "306",
+        "externalResourceId": 3006,
+        "name": "Single Leg Romanian Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/334/images/landscape/0_960x540.jpg",
+        "description": "The Single Leg Romanian Deadlift is a unilateral compound exercise that targets the hamstrings and glutes while improving balance. Using a dumbbell, it challenges stability and corrects strength imbalances between legs.",
+        "level": "intermediate",
+        "slug": "single-leg-romanian-deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "307",
+        "externalResourceId": 3007,
+        "name": "Dumbbell Stiff Legged Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/129/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Stiff Legged Deadlift is a compound exercise that emphasizes the hamstrings with a straighter leg position. It enhances flexibility and strength in the posterior chain, with dumbbells providing a versatile grip.",
+        "level": "intermediate",
+        "slug": "dumbbell-stiff-legged-deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "308",
+        "externalResourceId": 3008,
+        "name": "Kettlebell Swing",
+        "imageUrl": "https://app-media.fitbod.me/v2/197/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Swing is a dynamic compound exercise that targets the hamstrings, glutes, and core through explosive hip extension. It builds power and endurance, making it a great addition to hamstring workouts.",
+        "level": "intermediate",
+        "slug": "kettlebell-swing",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "309",
+        "externalResourceId": 3009,
+        "name": "Good Morning",
+        "imageUrl": "https://app-media.fitbod.me/v2/156/images/landscape/0_960x540.jpg",
+        "description": "The Good Morning is a compound exercise that targets the hamstrings, glutes, and lower back through a hip-hinge motion with a barbell. It strengthens the posterior chain and improves hip mobility.",
+        "level": "intermediate",
+        "slug": "good-morning",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      },
+      {
+        "id": "310",
+        "externalResourceId": 3010,
+        "name": "Kettlebell Sumo Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/196/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Sumo Squat is a compound exercise that targets the hamstrings, glutes, and inner thighs with a wide stance. The kettlebell adds resistance, enhancing lower body strength and stability.",
+        "level": "intermediate",
+        "slug": "kettlebell-sumo-squat",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

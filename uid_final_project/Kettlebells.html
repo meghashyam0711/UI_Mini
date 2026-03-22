@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kettlebell Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Kettlebell Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Kettlebell Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for kettlebell exercises
+    const exercises = [
+      {
+        "id": "1501",
+        "externalResourceId": 15001,
+        "name": "Kettlebell Swing",
+        "imageUrl": "https://app-media.fitbod.me/v2/197/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Swing is a dynamic compound exercise that targets the glutes, hamstrings, and core. Swinging the kettlebell explosively builds power and cardiovascular endurance, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-swing",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "hamstrings", "core"]
+      },
+      {
+        "id": "1502",
+        "externalResourceId": 15002,
+        "name": "Kettlebell Sumo Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/196/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Sumo Squat is a compound exercise that targets the quads, glutes, and adductors. Holding a kettlebell in a wide stance squat builds lower body strength, suitable for beginners.",
+        "level": "beginner",
+        "slug": "kettlebell-sumo-squat",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes", "adductors"]
+      },
+      {
+        "id": "1503",
+        "externalResourceId": 15003,
+        "name": "Kettlebell Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/736/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Row is a compound exercise that targets the lats and upper back. Pulling a kettlebell toward the hip strengthens the back and improves posture, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-row",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "1504",
+        "externalResourceId": 15004,
+        "name": "Kettlebell Upright Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/200/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Upright Row is an isolation exercise that targets the shoulders and traps. Lifting a kettlebell to chest height builds upper body strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-upright-row",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders", "traps"]
+      },
+      {
+        "id": "1505",
+        "externalResourceId": 15005,
+        "name": "Kettlebell Alternating Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/2079/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Alternating Row is a compound exercise that targets the lats and core. Alternating rows with two kettlebells enhance back strength and coordination, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-alternating-row",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "core"]
+      },
+      {
+        "id": "1506",
+        "externalResourceId": 15006,
+        "name": "Gorilla Rows",
+        "imageUrl": "https://app-media.fitbod.me/v2/3059/images/landscape/0_960x540.jpg",
+        "description": "Gorilla Rows are a dynamic compound exercise that targets the lats and biceps. Alternating kettlebell rows in a hinged position build back strength and power, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "gorilla-rows",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      },
+      {
+        "id": "1507",
+        "externalResourceId": 15007,
+        "name": "Single-Leg Kettlebell Deadlift",
+        "imageUrl": "https://app-media.fitbod.me/v2/191/images/landscape/0_960x540.jpg",
+        "description": "The Single-Leg Kettlebell Deadlift is a compound exercise that targets the hamstrings, glutes, and core. Balancing on one leg while hinging builds strength and stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-leg-kettlebell-deadlift",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings", "glutes", "core"]
+      },
+      {
+        "id": "1508",
+        "externalResourceId": 15008,
+        "name": "Kettlebell American Swing",
+        "imageUrl": "https://app-media.fitbod.me/v2/2030/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell American Swing is a dynamic compound exercise that targets the glutes, shoulders, and core. Swinging the kettlebell overhead builds explosive power and endurance, suitable for advanced lifters.",
+        "level": "advanced",
+        "slug": "kettlebell-american-swing",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "shoulders", "core"]
+      },
+      {
+        "id": "1509",
+        "externalResourceId": 15009,
+        "name": "Kettlebell Goblet Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/155/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Goblet Squat is a compound exercise that targets the quads, glutes, and core. Holding a kettlebell at chest level during a squat builds lower body strength, ideal for beginners.",
+        "level": "beginner",
+        "slug": "kettlebell-goblet-squat",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes", "core"]
+      },
+      {
+        "id": "1510",
+        "externalResourceId": 15010,
+        "name": "Kettlebell Front Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/188/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Front Squat is a compound exercise that targets the quads, glutes, and core. Holding kettlebells in a rack position during a squat builds strength and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-front-squat",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes", "core"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

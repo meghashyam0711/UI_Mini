@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - FITGEN-Z</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            background-color: #14141c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #d90057;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .bg-fitgenz {
+            background-color: #d90057;
+        }
+        .hover\:bg-fitgenz-hover:hover {
+            background-color: #b70047;
+        }
+        .focus\:ring-fitgenz:focus {
+            --tw-ring-color: #d90057;
+        }
+        .text-fitgenz {
+            color: #d90057;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        function Header() {
+            return (
+                <header>
+                    <h1>FITGEN-Z</h1>
+                    <nav>
+                        <a href="home page main.html">Home</a>
+                        <a href="help.html">Help</a>
+                    </nav>
+                </header>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer>
+                    <div>© 2024 FitGen-Z.</div>
+                    <div>
+                        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+                    </div>
+                </footer>
+            );
+        }
+
+        function CreateAccountPage() {
+            const [username, setUsername] = useState('');
+            const [email, setEmail] = useState('');
+            const [password, setPassword] = useState('');
+            const [dob, setDob] = useState('');
+            const [age, setAge] = useState('');
+            const [height, setHeight] = useState('');
+            const [weight, setWeight] = useState('');
+
+            const handleCreateAccount = (e) => {
+                e.preventDefault();
+                try {
+                    if (!window.localStorage) {
+                        alert('Local storage is not supported in this browser.');
+                        return;
+                    }
+                    if (!username || !email || !password || !dob || !age || !height || !weight) {
+                        alert('Please fill out all fields.');
+                        return;
+                    }
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    if (users.some(u => u.email === email)) {
+                        alert('Email already exists');
+                        window.location.href = 'login.html';
+                        //return;
+                    }
+                    const newUser = { username, email, password, dob, age, height, weight };
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    alert('Account created successfully');
+                    window.location.href = 'home page main.html';
+                } catch (error) {
+                    console.error('Account creation error:', error);
+                    alert('An error occurred during account creation. Please try again.');
+                }
+            };
+
+            return (
+                <div>
+                    <Header />
+                    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+                        <div className="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+                            <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Create Account</h2>
+                            <form onSubmit={handleCreateAccount}>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="username">
+                                        Username
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="text"
+                                        id="username"
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
+                                        placeholder="Enter your username"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="email">
+                                        Email
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="email"
+                                        id="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        placeholder="Enter your email"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
+                                        Password
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="password"
+                                        id="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
+                                        placeholder="Enter your password"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="dob">
+                                        Date of Birth
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="date"
+                                        id="dob"
+                                        value={dob}
+                                        onChange={(e) => setDob(e.target.value)}
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="age">
+                                        Age
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="number"
+                                        id="age"
+                                        value={age}
+                                        onChange={(e) => setAge(e.target.value)}
+                                        placeholder="Enter your age"
+                                        min="1"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-4">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="height">
+                                        Height (cm)
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="number"
+                                        id="height"
+                                        value={height}
+                                        onChange={(e) => setHeight(e.target.value)}
+                                        placeholder="Enter your height in cm"
+                                        min="1"
+                                        required
+                                    />
+                                </div>
+                                <div className="mb-6">
+                                    <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="weight">
+                                        Weight (kg)
+                                    </label>
+                                    <input
+                                        className="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-fitgenz"
+                                        type="number"
+                                        id="weight"
+                                        value={weight}
+                                        onChange={(e) => setWeight(e.target.value)}
+                                        placeholder="Enter your weight in kg"
+                                        min="1"
+                                        required
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    className="w-full bg-fitgenz text-white py-2 rounded-lg hover:bg-fitgenz-hover transition duration-200"
+                                >
+                                    Create Account
+                                </button>
+                            </form>
+                            <p className="mt-4 text-center text-gray-600">
+                                Already have an account?{' '}
+                                <a href="index.html" className="text-fitgenz hover:underline">
+                                    Login
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    <Footer />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<CreateAccountPage />);
+    </script>
+</body>
+</html>

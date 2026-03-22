@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Guides and Videos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057; /* Match beginner level color */
+      font-weight: bold; /* Make equipment text bold */
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Triceps Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Triceps Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for triceps exercises
+    const exercises = [
+      {
+        "id": "327",
+        "externalResourceId": 295,
+        "name": "Cable Rope Tricep Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/295/images/landscape/0_960x540.jpg",
+        "description": "This is an isolation triceps exercise. The use of cables gives you more control over where the resistance is coming from, allowing you to keep more tension in your triceps compared to equipment like dumbbells. Because you can easily adjust the weight on a cable machine this is also a great exercise for performing drop sets, and burning out your triceps.",
+        "level": "intermediate",
+        "slug": "cable-rope-tricep-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Rope Cable",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "236",
+        "externalResourceId": 124,
+        "name": "Dumbbell Skullcrusher",
+        "imageUrl": "https://app-media.fitbod.me/v2/124/images/landscape/0_960x540.jpg",
+        "description": "Dumbbell Skullcrusher is an isolation exercise that targets your triceps. Unlike some skull crusher variations, the use of dumbbells prevents you from compensating for any differences in strength between sides, as well as adding some instability to the movement.",
+        "level": "beginner",
+        "slug": "dumbbell-skullcrusher",
+        "equipment": [
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          },
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "636",
+        "externalResourceId": 306,
+        "name": "Seated Tricep Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/306/images/landscape/0_960x540.jpg",
+        "description": "Seated Tricep Press is an isolation exercise that targets your triceps. The positioning of the dumbbell varies from many other tricep exercises, which is great for adding some variety to your exercise selection. By positioning the dumbbell overhead you can ensure that you’re taking your triceps through their full range of motion.",
+        "level": "beginner",
+        "slug": "seated-tricep-press",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "348",
+        "externalResourceId": 337,
+        "name": "Skullcrusher",
+        "imageUrl": "https://app-media.fitbod.me/v2/337/images/landscape/0_960x540.jpg",
+        "description": "Skullcrushers are an isolation exercise that targets the triceps. By laying back on a bench, you prevent yourself from swaying or leaning into the movement in order to help you move the weight. An EZ-Bar helps you find a comfortable grip, while still adding stability to the movement similar to a barbell variation.",
+        "level": "beginner",
+        "slug": "skullcrusher",
+        "equipment": [
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          },
+          {
+            "externalResourceId": 2,
+            "name": "EZ Bar",
+            "id": "3",
+            "imageUrl": "https://equipment-pngs.fitbod.me/2.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "230",
+        "externalResourceId": 113,
+        "name": "Dumbbell Kickbacks",
+        "imageUrl": "https://app-media.fitbod.me/v2/113/images/landscape/0_960x540.jpg",
+        "description": "Dumbbell Kickbacks are an isolation exercise that target the triceps. The use of dumbbells prevents you from compensating for any strength discrepancies between sides. The movement itself is simple and easy to perform, making this a great exercise for beginners, and plenty of variations exist for more advanced users looking to add more difficulty and complexity to the movement.",
+        "level": "beginner",
+        "slug": "dumbbell-kickbacks",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "624",
+        "externalResourceId": 401,
+        "name": "Cable Tricep Pushdown",
+        "imageUrl": "https://app-media.fitbod.me/v2/401/images/landscape/0_960x540.jpg",
+        "description": "This is an isolation exercise that targets the triceps. This exercise is very similar to other cable tricep exercises with the exception of using a flat bar instead of other handle attachments. This keeps your hands palms down, and reduces the demand for stabilizing your wrist during the movement.",
+        "level": "beginner",
+        "slug": "cable-tricep-pushdown",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Rope Cable",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "373762",
+        "externalResourceId": 2028,
+        "name": "Cobra Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/2028/images/landscape/0_960x540.jpg",
+        "description": "Cobra Triceps Extension is a variation on the standard Push Up. This is a compound, bodyweight exercise that primarily targets your triceps. This is a great exercise for anyone working towards performing push ups, especially if triceps are the weak link.",
+        "level": "beginner",
+        "slug": "cobra-triceps-extension",
+        "equipment": [],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "613",
+        "externalResourceId": 249,
+        "name": "Machine Tricep Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/249/images/landscape/0_960x540.jpg",
+        "description": "Similar to other tricep extensions, this variation is an isolation movement that targets the triceps. The use of a machine restricts your range of motion, and adds a ton of stability to the movement. By placing your elbows against the pad, you ensure that the movement is coming entirely from your triceps, and you aren’t accidentally recruiting additional muscle groups.",
+        "level": "beginner",
+        "slug": "machine-tricep-extension",
+        "equipment": [
+          {
+            "externalResourceId": 20,
+            "name": "Triceps Extension Machine",
+            "id": "21",
+            "imageUrl": "https://equipment-pngs.fitbod.me/20.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "632",
+        "externalResourceId": 43,
+        "name": "Bench Dip",
+        "imageUrl": "https://app-media.fitbod.me/v2/43/images/landscape/0_960x540.jpg",
+        "description": "Bench Dip is a variation on the standard Dip. Like other Dip variations, this is a compound, bodyweight exercise that primarily targets your triceps. Because your feet are still on the ground, this tends to be an easier variation, and a great way to build tricep strength as you work towards full bodyweight dips.",
+        "level": "beginner",
+        "slug": "bench-dip",
+        "equipment": [
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "660",
+        "externalResourceId": 316,
+        "name": "Single Arm Dumbbell Tricep Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/316/images/landscape/0_960x540.jpg",
+        "description": "This exercise is a variation on the more standard Dumbbell Tricep Extension. Like other tricep extensions, this is an isolation movement that targets your triceps. By performing this exercise with a single arm, you add more instability to the movement, as well as prevent yourself from compensating for any strength discrepancies between sides.",
+        "level": "beginner",
+        "slug": "single-arm-dumbbell-tricep-extension",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      exerciseGrid.appendChild(div);
+    });
+  </script>
+</body>
+</html>

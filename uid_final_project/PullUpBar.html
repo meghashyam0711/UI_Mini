@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pull-Up Bar Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Pull-Up Bar Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Pull-Up Bar Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for pull-up bar exercises
+    const exercises = [
+      {
+        "id": "2801",
+        "externalResourceId": 28001,
+        "name": "Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/279/images/landscape/0_960x540.jpg",
+        "description": "The Pull-Up is a compound exercise that targets the lats and biceps. Using an overhand grip to pull the body upward strengthens the upper back and improves grip strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      },
+      {
+        "id": "2802",
+        "externalResourceId": 28002,
+        "name": "Chin-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/82/images/landscape/0_960x540.jpg",
+        "description": "The Chin-Up is a compound exercise that targets the biceps and lats. Using an underhand grip to pull the body upward enhances biceps engagement and upper body strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "chin-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps", "lats"]
+      },
+      {
+        "id": "2803",
+        "externalResourceId": 28003,
+        "name": "Hanging Leg Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/173/images/landscape/0_960x540.jpg",
+        "description": "The Hanging Leg Raise is an isolation exercise that targets the abs. Raising straight legs while hanging from the bar strengthens the lower abs and improves core stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "hanging-leg-raise",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2804",
+        "externalResourceId": 28004,
+        "name": "Hanging Knee Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/172/images/landscape/0_960x540.jpg",
+        "description": "The Hanging Knee Raise is an isolation exercise that targets the abs. Raising bent knees while hanging from the bar strengthens the core and is accessible for beginners building toward leg raises.",
+        "level": "beginner",
+        "slug": "hanging-knee-raise",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2805",
+        "externalResourceId": 28005,
+        "name": "Neutral Grip Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/259/images/landscape/0_960x540.jpg",
+        "description": "The Neutral Grip Pull-Up is a compound exercise that targets the lats and biceps. Using parallel bars or handles reduces shoulder strain while strengthening the upper body, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "neutral-grip-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      },
+      {
+        "id": "2806",
+        "externalResourceId": 28006,
+        "name": "Dead Hang",
+        "imageUrl": "https://app-media.fitbod.me/v2/520/images/landscape/0_960x540.jpg",
+        "description": "The Dead Hang is an isolation exercise that targets the shoulders and forearms. Hanging passively from the bar improves grip strength and shoulder stability, suitable for beginners.",
+        "level": "beginner",
+        "slug": "dead-hang",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders", "forearms"]
+      },
+      {
+        "id": "2807",
+        "externalResourceId": 28007,
+        "name": "Wide Grip Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/437/images/landscape/0_960x540.jpg",
+        "description": "The Wide Grip Pull-Up is a compound exercise that targets the lats. Using a wider overhand grip increases lat engagement and builds upper back strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "wide-grip-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats"]
+      },
+      {
+        "id": "2808",
+        "externalResourceId": 28008,
+        "name": "Scapular Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/297/images/landscape/0_960x540.jpg",
+        "description": "The Scapular Pull-Up is an isolation exercise that targets the shoulders and upper back. Activating the scapulae while hanging strengthens the traps and improves pull-up form, suitable for beginners.",
+        "level": "beginner",
+        "slug": "scapular-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders", "upper back"]
+      },
+      {
+        "id": "2809",
+        "externalResourceId": 28009,
+        "name": "V-Bar Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/430/images/landscape/0_960x540.jpg",
+        "description": "The V-Bar Pull-Up is a compound exercise that targets the lats and biceps. Using a V-bar handle for a close-grip pull-up enhances biceps engagement and upper body strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "v-bar-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          },
+          {
+            "externalResourceId": 71,
+            "name": "V-Bar Handle",
+            "id": "72",
+            "imageUrl": "https://equipment-pngs.fitbod.me/71.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      },
+      {
+        "id": "2810",
+        "externalResourceId": 28010,
+        "name": "Mixed Grip Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/254/images/landscape/0_960x540.jpg",
+        "description": "The Mixed Grip Pull-Up is a compound exercise that targets the lats and biceps. Using one overhand and one underhand grip increases unilateral strength and grip variety, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "mixed-grip-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 70,
+            "name": "Pull-Up Bar",
+            "id": "71",
+            "imageUrl": "https://equipment-pngs.fitbod.me/70.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

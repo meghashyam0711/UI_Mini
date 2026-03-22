@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adductor Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Adductor Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Adductor Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for adductor exercises
+    const exercises = [
+      {
+        "id": "1101",
+        "externalResourceId": 11001,
+        "name": "Machine Hip Adductor",
+        "imageUrl": "https://app-media.fitbod.me/v2/387/images/landscape/0_960x540.jpg",
+        "description": "The Machine Hip Adductor is an isolation exercise that targets the inner thigh adductors. Using a dedicated machine, it strengthens the adductor muscles, ideal for beginners.",
+        "level": "beginner",
+        "slug": "machine-hip-adductor",
+        "equipment": [
+          {
+            "externalResourceId": 40,
+            "name": "Adductor Machine",
+            "id": "41",
+            "imageUrl": "https://equipment-pngs.fitbod.me/40.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1102",
+        "externalResourceId": 11002,
+        "name": "Cable Hip Adduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/64/images/landscape/0_960x540.jpg",
+        "description": "The Cable Hip Adduction is an isolation exercise that targets the adductors with constant tension. Using a cable machine, it enhances inner thigh strength and stability.",
+        "level": "intermediate",
+        "slug": "cable-hip-adduction",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1103",
+        "externalResourceId": 11003,
+        "name": "Butterfly Stretch",
+        "imageUrl": "https://app-media.fitbod.me/v2/558/images/landscape/0_960x540.jpg",
+        "description": "The Butterfly Stretch is a flexibility exercise that targets the adductors and hip flexors. Sitting with soles together, it improves inner thigh mobility, ideal for all levels.",
+        "level": "beginner",
+        "slug": "butterfly-stretch",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1104",
+        "externalResourceId": 11004,
+        "name": "Loop Band Standing Hip Adduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/571/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Standing Hip Adduction is an isolation exercise that targets the adductors using a resistance band. It strengthens the inner thighs with controlled resistance, suitable for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-standing-hip-adduction",
+        "equipment": [
+          {
+            "externalResourceId": 39,
+            "name": "Resistance Band",
+            "id": "40",
+            "imageUrl": "https://equipment-pngs.fitbod.me/39.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1105",
+        "externalResourceId": 11005,
+        "name": "Foam Roll Hip Adductors",
+        "imageUrl": "https://app-media.fitbod.me/v2/478/images/landscape/0_960x540.jpg",
+        "description": "The Foam Roll Hip Adductors is a recovery exercise that targets the inner thigh adductors. Using a foam roller, it relieves muscle tension and improves mobility, ideal for all levels.",
+        "level": "beginner",
+        "slug": "foam-roll-hip-adductors",
+        "equipment": [
+          {
+            "externalResourceId": 41,
+            "name": "Foam Roller",
+            "id": "42",
+            "imageUrl": "https://equipment-pngs.fitbod.me/41.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1106",
+        "externalResourceId": 11006,
+        "name": "Lateral Cone Hop",
+        "imageUrl": "https://app-media.fitbod.me/v2/214/images/landscape/0_960x540.jpg",
+        "description": "The Lateral Cone Hop is a plyometric exercise that targets the adductors and abductors. Jumping laterally over cones builds explosive strength and agility, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "lateral-cone-hop",
+        "equipment": [
+          {
+            "externalResourceId": 42,
+            "name": "Cones",
+            "id": "43",
+            "imageUrl": "https://equipment-pngs.fitbod.me/42.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1107",
+        "externalResourceId": 11007,
+        "name": "Walking Side Kicks with Half Turn",
+        "imageUrl": "https://app-media.fitbod.me/v2/4032/images/landscape/0_960x540.jpg",
+        "description": "Walking Side Kicks with Half Turn is a dynamic exercise that targets the adductors and core. The lateral kicks with rotation enhance inner thigh strength and coordination, ideal for intermediate levels.",
+        "level": "intermediate",
+        "slug": "walking-side-kicks-with-half-turn",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1108",
+        "externalResourceId": 11008,
+        "name": "Lateral Lunge Stretch",
+        "imageUrl": "https://app-media.fitbod.me/v2/486/images/landscape/0_960x540.jpg",
+        "description": "The Lateral Lunge Stretch is a flexibility exercise that targets the adductors and hip flexors. Shifting weight side to side improves inner thigh mobility, suitable for all fitness levels.",
+        "level": "beginner",
+        "slug": "lateral-lunge-stretch",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1109",
+        "externalResourceId": 11009,
+        "name": "Lateral Bound",
+        "imageUrl": "https://app-media.fitbod.me/v2/212/images/landscape/0_960x540.jpg",
+        "description": "The Lateral Bound is a plyometric exercise that targets the adductors and abductors. Jumping side to side builds explosive power and inner thigh strength, ideal for intermediate athletes.",
+        "level": "intermediate",
+        "slug": "lateral-bound",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      },
+      {
+        "id": "1110",
+        "externalResourceId": 11010,
+        "name": "Frog Stretch",
+        "imageUrl": "https://app-media.fitbod.me/v2/3336/images/landscape/0_960x540.jpg",
+        "description": "The Frog Stretch is a flexibility exercise that targets the adductors and hips. Kneeling with knees wide apart, it improves inner thigh mobility and flexibility, ideal for all levels.",
+        "level": "beginner",
+        "slug": "frog-stretch",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["adductors"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

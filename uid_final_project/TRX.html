@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRX Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>TRX Exercises</h2>
+    <div class="section-title">Explore Our Top 10 TRX Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for TRX exercises
+    const exercises = [
+      {
+        "id": "2201",
+        "externalResourceId": 22001,
+        "name": "TRX Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/417/images/landscape/0_960x540.jpg",
+        "description": "The TRX Row is a compound exercise that targets the lats and upper back. Pulling the body toward the straps strengthens the back and improves posture, ideal for beginners.",
+        "level": "beginner",
+        "slug": "trx-row",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2202",
+        "externalResourceId": 22002,
+        "name": "TRX Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/403/images/landscape/0_960x540.jpg",
+        "description": "The TRX Biceps Curl is an isolation exercise that targets the biceps. Curling the arms while leaning back against the straps builds arm strength, suitable for beginners.",
+        "level": "beginner",
+        "slug": "trx-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "2203",
+        "externalResourceId": 22003,
+        "name": "TRX Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/424/images/landscape/0_960x540.jpg",
+        "description": "The TRX Triceps Extension is an isolation exercise that targets the triceps. Extending the arms while leaning forward against the straps enhances triceps strength and core stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2204",
+        "externalResourceId": 22004,
+        "name": "TRX Chest Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/405/images/landscape/0_960x540.jpg",
+        "description": "The TRX Chest Press is a compound exercise that targets the chest and triceps. Pressing the body away from the straps while leaning forward builds upper body strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-chest-press",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps"]
+      },
+      {
+        "id": "2205",
+        "externalResourceId": 22005,
+        "name": "TRX Swimmer Pull",
+        "imageUrl": "https://app-media.fitbod.me/v2/648/images/landscape/0_960x540.jpg",
+        "description": "The TRX Swimmer Pull is a dynamic exercise that targets the lats and shoulders. Mimicking a swimming motion while pulling against the straps enhances upper body strength and mobility, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-swimmer-pull",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "shoulders"]
+      },
+      {
+        "id": "2206",
+        "externalResourceId": 22006,
+        "name": "TRX Chest Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/404/images/landscape/0_960x540.jpg",
+        "description": "The TRX Chest Fly is an isolation exercise that targets the chest. Opening the arms wide while leaning forward against the straps isolates the chest muscles, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-chest-fly",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest"]
+      },
+      {
+        "id": "2207",
+        "externalResourceId": 22007,
+        "name": "TRX Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/420/images/landscape/0_960x540.jpg",
+        "description": "The TRX Squat is a compound exercise that targets the quads and glutes. Squatting while holding the straps improves balance and strengthens the lower body, ideal for beginners.",
+        "level": "beginner",
+        "slug": "trx-squat",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes"]
+      },
+      {
+        "id": "2208",
+        "externalResourceId": 22008,
+        "name": "TRX Alternating Hamstring Pull-In",
+        "imageUrl": "https://app-media.fitbod.me/v2/409/images/landscape/0_960x540.jpg",
+        "description": "The TRX Alternating Hamstring Pull-In is a dynamic exercise that targets the hamstrings and glutes. Alternately pulling the heels toward the body while lying face-up strengthens the posterior chain, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-alternating-hamstring-pull-in",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings", "glutes"]
+      },
+      {
+        "id": "2209",
+        "externalResourceId": 22009,
+        "name": "TRX T-Deltoid Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/423/images/landscape/0_960x540.jpg",
+        "description": "The TRX T-Deltoid Fly is an isolation exercise that targets the shoulders. Forming a T-shape by pulling the arms outward against the straps strengthens the deltoids, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-t-deltoid-fly",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "2210",
+        "externalResourceId": 22010,
+        "name": "TRX Power Pull",
+        "imageUrl": "https://app-media.fitbod.me/v2/657/images/landscape/0_960x540.jpg",
+        "description": "The TRX Power Pull is a compound exercise that targets the lats and upper back. Combining a pull and rotation while leaning back against the straps enhances strength and core stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "trx-power-pull",
+        "equipment": [
+          {
+            "externalResourceId": 63,
+            "name": "TRX Suspension Trainer",
+            "id": "64",
+            "imageUrl": "https://equipment-pngs.fitbod.me/63.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

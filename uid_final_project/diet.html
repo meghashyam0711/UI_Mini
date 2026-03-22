@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diet Plans - FITGEN-Z</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            background-color: #14141c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #d90057;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .bg-fitgenz {
+            background-color: #d90057;
+        }
+        .hover\:bg-fitgenz-hover:hover {
+            background-color: #b70047;
+        }
+        .text-fitgenz {
+            color: #d90057;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .diet-image {
+            transition: transform 0.3s ease;
+        }
+        .diet-image:hover {
+            transform: scale(1.05);
+        }
+        details summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #d90057;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+        details[open] summary {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        function Header() {
+            return (
+                <header>
+                    <h1>FITGEN-Z</h1>
+                    <nav>
+                        <a href="home page main.html">Home</a>      
+                        <a href="help.html">Help</a>
+                    </nav>
+                </header>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer>
+                    <div>© 2024 FitGen-Z.</div>
+                    <div>
+                        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+                    </div>
+                </footer>
+            );
+        }
+
+        function DietPlanPage() {
+            return (
+                <div>
+                    <Header />
+                    <main className="p-8">
+                        <h2 className="text-4xl italic font-bold text-gray-900 text-center mb-12">Diet Plans</h2>
+
+                        {/* Vegetarian Muscle-Building Diets */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Vegetarian Muscle-Building Diets</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {/* Beginner */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                        alt="Vegetarian meal"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details open>
+                                        <summary>Beginner Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Build habits, hit minimum protein (1.6–1.8g/kg), optimize muscle growth.</p>
+                                            <p><strong>Calories:</strong> ~16–17x bodyweight (lbs) if lean; 14–15x if higher body fat (2000–2200 kcal).</p>
+                                            <p><strong>Macronutrients:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li>Protein: 100–130g</li>
+                                                <li>Carbs: 220–260g</li>
+                                                <li>Fats: 55–70g</li>
+                                            </ul>
+                                            <p><strong>Sample Meal Plan:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li><strong>Breakfast:</strong> Oats + Greek yogurt + chia seeds + banana</li>
+                                                <li><strong>Lunch:</strong> Chickpea curry + brown rice + mixed veg</li>
+                                                <li><strong>Snack:</strong> Whey isolate (plant-based) + fruit + nuts</li>
+                                                <li><strong>Dinner:</strong> Paneer or tofu stir fry + quinoa + salad</li>
+                                                <li><strong>Pre-bed:</strong> Low-fat milk or cottage cheese (if not vegan)</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                                {/* Intermediate */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://th.bing.com/th/id/OIP.vSaVnzuG_5XY74lxSi_zQAHaEK?w=315&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+                                        alt="Tempeh dish"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details>
+                                        <summary>Intermediate Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Dial in timing, variety, protein from diverse sources (1.8–2g/kg).</p>
+                                            <p><strong>Calories:</strong> ~17–18x bodyweight (lbs).</p>
+                                            <p><strong>Protein:</strong> 130–150g</p>
+                                            <p><strong>Additions:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li>Swap chickpeas with tempeh, tofu, or soy curls</li>
+                                                <li>Add lentil pasta or seitan for protein-dense carbs</li>
+                                                <li>Two protein shakes/day (post-workout & evening)</li>
+                                                <li>Intra-workout: carb + EAA blend if training fasted or long duration</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                                {/* Expert */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://th.bing.com/th/id/OIP.ZPStKunj9x2ps4TEuJUI_wHaFj?w=249&h=186&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+                                        alt="Protein-rich vegetarian meal"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details>
+                                        <summary>Expert Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Max out recovery, protein timing (every 3–5 hrs), optimize leucine intake.</p>
+                                            <p><strong>Calories:</strong> ~18–20x bodyweight (lbs).</p>
+                                            <p><strong>Protein:</strong> 150–180g</p>
+                                            <p><strong>Advanced Tips:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li>Ensure every meal has 25–40g protein with 2.5–3g leucine (soy, dairy, or supplement)</li>
+                                                <li>Mix slow & fast digesting proteins (soy + casein or milk)</li>
+                                                <li>Creatine monohydrate (5g/day – plant-based users benefit more)</li>
+                                                <li>Combine grains + legumes for complete amino acid profiles</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Non-Vegetarian Muscle-Building Diets */}
+                        <div className="fade-in">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Non-Vegetarian Muscle-Building Diets</h3>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {/* Beginner */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://th.bing.com/th/id/OIP.UurItSAPhCCojw5v_WJ8agHaHa?rs=1&pid=ImgDetMain"
+                                        alt="Chicken meal"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details open>
+                                        <summary>Beginner Non-Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Simplify, get protein from whole food & supplement after training.</p>
+                                            <p><strong>Calories:</strong> ~16–17x bodyweight (lbs) (2200 kcal).</p>
+                                            <p><strong>Protein:</strong> 100–130g</p>
+                                            <p><strong>Sample Meal Plan:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li><strong>Breakfast:</strong> Eggs + whole grain toast + avocado</li>
+                                                <li><strong>Lunch:</strong> Nadu chicken breast + sweet potato + broccoli</li>
+                                                <li><strong>Snack:</strong> Whey protein + apple + peanut butter</li>
+                                                <li><strong>Dinner:</strong> Salmon or lean beef + rice + sautéed greens</li>
+                                                <li><strong>Pre-bed:</strong> Greek yogurt or cottage cheese</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                                {/* Intermediate */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://th.bing.com/th/id/OIP.BQlsiAnpaa7Ic6tRVEs0xwHaE9?w=268&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+                                        alt="Turkey meal"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details>
+                                        <summary>Intermediate Non-Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Increase protein density, spread protein over 4–5 meals.</p>
+                                            <p><strong>Calories:</strong> ~17–19x bodyweight (lbs).</p>
+                                            <p><strong>Protein:</strong> 130–160g</p>
+                                            <p><strong>Additions:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li>Post-workout: 30–40g whey + 40–50g fast carbs (e.g., fruit or rice cakes)</li>
+                                                <li>Swap in lean turkey, shrimp, tuna, or eggs for variety</li>
+                                                <li>Add intra-workout carbs + salt if workouts are intense</li>
+                                                <li>Prioritize high-leucine proteins (chicken, dairy, whey)</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                                {/* Expert */}
+                                <div className="bg-white p-6 rounded-lg shadow-lg">
+                                    <img
+                                        src="https://th.bing.com/th/id/OIP.t7Dc45ASp3fLlAgvC2khbQAAAA?w=259&h=176&c=7&r=0&o=5&dpr=1.3&pid=1.7"
+                                        alt="Salmon meal"
+                                        className="w-full h-48 object-cover rounded-md mb-4 diet-image"
+                                    />
+                                    <details>
+                                        <summary>Expert Non-Vegetarian Diet</summary>
+                                        <div className="mt-4 text-gray-700">
+                                            <p><strong>Goal:</strong> Maximize muscle protein synthesis with precision.</p>
+                                            <p><strong>Calories:</strong> ~18–21x bodyweight (lbs).</p>
+                                            <p><strong>Protein:</strong> 160–200g</p>
+                                            <p><strong>Advanced Strategy:</strong></p>
+                                            <ul className="list-disc pl-5">
+                                                <li>4–6 meals with 25–45g protein spaced 3–5 hrs</li>
+                                                <li>Fasted morning training: 20g whey + 20g carbs pre-workout</li>
+                                                <li>Post-workout: whey + 60–80g high-GI carbs</li>
+                                                <li>Pre-bed: 30g casein (slow digestion to support overnight MPS)</li>
+                                                <li>Supplements: Creatine, fish oil, vitamin D, magnesium, curcumin</li>
+                                            </ul>
+                                        </div>
+                                    </details>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<DietPlanPage />);
+    </script>
+</body>
+</html>

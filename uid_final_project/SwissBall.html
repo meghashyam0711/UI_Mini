@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stability Ball Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Stability Ball Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Stability Ball Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for stability ball exercises
+    const exercises = [
+      {
+        "id": "2701",
+        "externalResourceId": 27001,
+        "name": "Stability Ball Crunch",
+        "imageUrl": "https://app-media.fitbod.me/v2/133/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Crunch is an isolation exercise that targets the abs. Performing crunches on the ball increases core engagement due to the unstable surface, enhancing abdominal strength, ideal for beginners.",
+        "level": "beginner",
+        "slug": "stability-ball-crunch",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2702",
+        "externalResourceId": 27002,
+        "name": "Stability Ball Hip Bridge",
+        "imageUrl": "https://app-media.fitbod.me/v2/370/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Hip Bridge is an isolation exercise that targets the glutes. Lifting the hips with feet on the ball strengthens the glutes and improves hip stability, suitable for beginners.",
+        "level": "beginner",
+        "slug": "stability-ball-hip-bridge",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      },
+      {
+        "id": "2703",
+        "externalResourceId": 27003,
+        "name": "Stability Ball Hyper Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/371/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Hyper Extension is an isolation exercise that targets the lower back. Extending the spine over the ball strengthens the erector spinae and enhances spinal stability, ideal for beginners.",
+        "level": "beginner",
+        "slug": "stability-ball-hyper-extension",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lower back"]
+      },
+      {
+        "id": "2704",
+        "externalResourceId": 27004,
+        "name": "Weighted Ball Hyper Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/434/images/landscape/0_960x540.jpg",
+        "description": "The Weighted Ball Hyper Extension is an isolation exercise that targets the lower back. Holding a weight plate while extending the spine over the ball increases resistance, strengthening the erector spinae, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "weighted-ball-hyper-extension",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          },
+          {
+            "externalResourceId": 69,
+            "name": "Weight Plate",
+            "id": "70",
+            "imageUrl": "https://equipment-pngs.fitbod.me/69.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lower back"]
+      },
+      {
+        "id": "2705",
+        "externalResourceId": 27005,
+        "name": "Stability Ball Stir the Pot",
+        "imageUrl": "https://app-media.fitbod.me/v2/512/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Stir the Pot is a dynamic exercise that targets the abs and obliques. Moving the forearms in a circular motion on the ball challenges core stability and strengthens anti-rotational muscles, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "stability-ball-stir-the-pot",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs", "obliques"]
+      },
+      {
+        "id": "2706",
+        "externalResourceId": 27006,
+        "name": "Stability Ball Back Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/2083/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Back Extension is an isolation exercise that targets the lower back. Slowly extending the spine over the ball strengthens the erector spinae and improves posture, suitable for beginners.",
+        "level": "beginner",
+        "slug": "stability-ball-back-extension",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lower back"]
+      },
+      {
+        "id": "2707",
+        "externalResourceId": 27007,
+        "name": "Stability Ball Forward Lunge with Twist",
+        "imageUrl": "https://app-media.fitbod.me/v2/447/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Forward Lunge with Twist is a compound exercise that targets the quads and obliques. Lunging forward while holding and twisting the ball enhances lower body strength and core stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "stability-ball-forward-lunge-with-twist",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "obliques"]
+      },
+      {
+        "id": "2708",
+        "externalResourceId": 27008,
+        "name": "Stability Ball Push-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/135/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Push-Up is a compound exercise that targets the chest and triceps. Performing push-ups with hands or feet on the ball increases core engagement and shoulder stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "stability-ball-push-up",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps"]
+      },
+      {
+        "id": "2709",
+        "externalResourceId": 27009,
+        "name": "Stability Ball Push-In",
+        "imageUrl": "https://app-media.fitbod.me/v2/134/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Push-In is an isolation exercise that targets the abs. Pulling the knees toward the chest while balancing on the ball strengthens the core and improves stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "stability-ball-push-in",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2710",
+        "externalResourceId": 27010,
+        "name": "Stability Ball Hip Thrust",
+        "imageUrl": "https://app-media.fitbod.me/v2/2025/images/landscape/0_960x540.jpg",
+        "description": "The Stability Ball Hip Thrust is an isolation exercise that targets the glutes. Thrusting the hips upward with the upper back on the ball enhances glute strength and core stability, ideal for beginners.",
+        "level": "beginner",
+        "slug": "stability-ball-hip-thrust",
+        "equipment": [
+          {
+            "externalResourceId": 68,
+            "name": "Stability Ball",
+            "id": "69",
+            "imageUrl": "https://equipment-pngs.fitbod.me/68.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

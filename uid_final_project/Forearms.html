@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forearms Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Forearms Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Forearms Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for forearms exercises
+    const exercises = [
+      {
+        "id": "1001",
+        "externalResourceId": 10001,
+        "name": "Palms Down Dumbbell Wrist Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/265/images/landscape/0_960x540.jpg",
+        "description": "The Palms Down Dumbbell Wrist Curl is an isolation exercise that targets the forearm extensors. Performed with dumbbells, it strengthens the top of the forearms, ideal for beginners.",
+        "level": "beginner",
+        "slug": "palms-down-dumbbell-wrist-curl",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1002",
+        "externalResourceId": 10002,
+        "name": "Palms Down Barbell Wrist Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/264/images/landscape/0_960x540.jpg",
+        "description": "The Palms Down Barbell Wrist Curl is an isolation exercise that targets the forearm extensors. Using a barbell, it allows for heavier loads to enhance forearm strength and size.",
+        "level": "beginner",
+        "slug": "palms-down-barbell-wrist-curl",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1003",
+        "externalResourceId": 10003,
+        "name": "Farmer's Walk",
+        "imageUrl": "https://app-media.fitbod.me/v2/140/images/landscape/0_960x540.jpg",
+        "description": "The Farmer's Walk is a compound exercise that targets the forearms, traps, and core. Carrying heavy weights builds grip strength and forearm endurance, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "farmers-walk",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1004",
+        "externalResourceId": 10004,
+        "name": "Cable Wrist Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/2095/images/landscape/0_960x540.jpg",
+        "description": "The Cable Wrist Curl is an isolation exercise that targets the forearm flexors with constant tension. Using a cable machine, it enhances forearm strength and is beginner-friendly.",
+        "level": "beginner",
+        "slug": "cable-wrist-curl",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1005",
+        "externalResourceId": 10005,
+        "name": "Palms Up Dumbbell Wrist Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/267/images/landscape/0_960x540.jpg",
+        "description": "The Palms Up Dumbbell Wrist Curl is an isolation exercise that targets the forearm flexors. Performed with dumbbells, it builds the underside of the forearms, ideal for all levels.",
+        "level": "beginner",
+        "slug": "palms-up-dumbbell-wrist-curl",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1006",
+        "externalResourceId": 10006,
+        "name": "Kettlebell Single Arm Farmer's Walk",
+        "imageUrl": "https://app-media.fitbod.me/v2/737/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Single Arm Farmer's Walk is a unilateral compound exercise that targets the forearms and core. It challenges grip strength and stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "kettlebell-single-arm-farmers-walk",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1007",
+        "externalResourceId": 10007,
+        "name": "Palms Up Barbell Wrist Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/266/images/landscape/0_960x540.jpg",
+        "description": "The Palms Up Barbell Wrist Curl is an isolation exercise that targets the forearm flexors. Using a barbell, it allows for heavier resistance to build forearm size and strength.",
+        "level": "beginner",
+        "slug": "palms-up-barbell-wrist-curl",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1008",
+        "externalResourceId": 10008,
+        "name": "Plate Pinch",
+        "imageUrl": "https://app-media.fitbod.me/v2/2014/images/landscape/0_960x540.jpg",
+        "description": "The Plate Pinch is an isolation exercise that targets the forearm flexors and grip strength. Pinching weight plates builds finger and forearm endurance, suitable for all levels.",
+        "level": "beginner",
+        "slug": "plate-pinch",
+        "equipment": [
+          {
+            "externalResourceId": 38,
+            "name": "Weight Plates",
+            "id": "39",
+            "imageUrl": "https://equipment-pngs.fitbod.me/38.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1009",
+        "externalResourceId": 10009,
+        "name": "Resistance Band Reverse Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/139/images/landscape/0_960x540.jpg",
+        "description": "The Resistance Band Reverse Curl is an isolation exercise that targets the forearm extensors and brachioradialis. Using a resistance band, it enhances forearm strength with variable tension.",
+        "level": "beginner",
+        "slug": "resistance-band-reverse-curl",
+        "equipment": [
+          {
+            "externalResourceId": 39,
+            "name": "Resistance Band",
+            "id": "40",
+            "imageUrl": "https://equipment-pngs.fitbod.me/39.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      },
+      {
+        "id": "1010",
+        "externalResourceId": 10010,
+        "name": "Reverse Barbell Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/581/images/landscape/0_960x540.jpg",
+        "description": "The Reverse Barbell Curl is an isolation exercise that targets the forearm extensors and brachioradialis. Using a pronated grip, it builds forearm and grip strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "reverse-barbell-curl",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["forearms"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

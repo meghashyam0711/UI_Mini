@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abductor Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Abductor Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Abductor Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for abductor exercises
+    const exercises = [
+      {
+        "id": "1201",
+        "externalResourceId": 12001,
+        "name": "Machine Hip Abductor",
+        "imageUrl": "https://app-media.fitbod.me/v2/386/images/landscape/0_960x540.jpg",
+        "description": "The Machine Hip Abductor is an isolation exercise that targets the hip abductors, including the gluteus medius. Using a dedicated machine, it strengthens the outer hips, ideal for beginners.",
+        "level": "beginner",
+        "slug": "machine-hip-abductor",
+        "equipment": [
+          {
+            "externalResourceId": 43,
+            "name": "Abductor Machine",
+            "id": "44",
+            "imageUrl": "https://equipment-pngs.fitbod.me/43.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1202",
+        "externalResourceId": 12002,
+        "name": "Standing Hip Abduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/539/images/landscape/0_960x540.jpg",
+        "description": "The Standing Hip Abduction is an isolation exercise that targets the abductors using body weight. Lifting the leg sideways enhances hip stability and strength, suitable for all levels.",
+        "level": "beginner",
+        "slug": "standing-hip-abduction",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1203",
+        "externalResourceId": 12003,
+        "name": "Mini Loop Band Side-Lying Hip Abduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/607/images/landscape/0_960x540.jpg",
+        "description": "The Mini Loop Band Side-Lying Hip Abduction is an isolation exercise that targets the abductors with added resistance. Using a mini band, it strengthens the outer hips, ideal for beginners.",
+        "level": "beginner",
+        "slug": "mini-loop-band-side-lying-hip-abduction",
+        "equipment": [
+          {
+            "externalResourceId": 39,
+            "name": "Resistance Band",
+            "id": "40",
+            "imageUrl": "https://equipment-pngs.fitbod.me/39.png"
+          },
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1204",
+        "externalResourceId": 12004,
+        "name": "Foam Roll Abductors",
+        "imageUrl": "https://app-media.fitbod.me/v2/477/images/landscape/0_960x540.jpg",
+        "description": "The Foam Roll Abductors is a recovery exercise that targets the hip abductors, particularly the gluteus medius. Using a foam roller, it relieves tension and improves mobility, suitable for all levels.",
+        "level": "beginner",
+        "slug": "foam-roll-abductors",
+        "equipment": [
+          {
+            "externalResourceId": 41,
+            "name": "Foam Roller",
+            "id": "42",
+            "imageUrl": "https://equipment-pngs.fitbod.me/41.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1205",
+        "externalResourceId": 12005,
+        "name": "Side Leg Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/312/images/landscape/0_960x540.jpg",
+        "description": "The Side Leg Raise is an isolation exercise that targets the abductors using body weight. Lying on the side and lifting the leg strengthens the outer hips, ideal for beginners.",
+        "level": "beginner",
+        "slug": "side-leg-raise",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1206",
+        "externalResourceId": 12006,
+        "name": "Fire Hydrant Circle",
+        "imageUrl": "https://app-media.fitbod.me/v2/2012/images/landscape/0_960x540.jpg",
+        "description": "The Fire Hydrant Circle is a dynamic exercise that targets the abductors and glutes. Performing circular leg movements on all fours enhances hip mobility and strength, suitable for intermediate levels.",
+        "level": "intermediate",
+        "slug": "fire-hydrant-circle",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1207",
+        "externalResourceId": 12007,
+        "name": "Loop Band Standing Hip Abduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/570/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Standing Hip Abduction is an isolation exercise that targets the abductors with added resistance. Using a loop band, it strengthens the outer hips, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "loop-band-standing-hip-abduction",
+        "equipment": [
+          {
+            "externalResourceId": 39,
+            "name": "Resistance Band",
+            "id": "40",
+            "imageUrl": "https://equipment-pngs.fitbod.me/39.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1208",
+        "externalResourceId": 12008,
+        "name": "Lateral Leg Swing",
+        "imageUrl": "https://app-media.fitbod.me/v2/3388/images/landscape/0_960x540.jpg",
+        "description": "The Lateral Leg Swing is a dynamic exercise that targets the abductors and adductors. Swinging the leg side to side improves hip mobility and strengthens the outer hips, suitable for intermediate levels.",
+        "level": "intermediate",
+        "slug": "lateral-leg-swing",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1209",
+        "externalResourceId": 12009,
+        "name": "Cable Hip Abduction",
+        "imageUrl": "https://app-media.fitbod.me/v2/63/images/landscape/0_960x540.jpg",
+        "description": "The Cable Hip Abduction is an isolation exercise that targets the abductors with constant tension. Using a cable machine, it enhances outer hip strength and stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-hip-abduction",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      },
+      {
+        "id": "1210",
+        "externalResourceId": 12010,
+        "name": "Standing Hip Circle",
+        "imageUrl": "https://app-media.fitbod.me/v2/510/images/landscape/0_960x540.jpg",
+        "description": "The Standing Hip Circle is a dynamic exercise that targets the abductors and hip flexors. Performing circular leg movements while standing improves hip mobility and strength, suitable for all levels.",
+        "level": "beginner",
+        "slug": "standing-hip-circle",
+        "equipment": [
+          {
+            "externalResourceId": 10,
+            "name": "Exercise Mat",
+            "id": "11",
+            "imageUrl": "https://equipment-pngs.fitbod.me/10.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abductors"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

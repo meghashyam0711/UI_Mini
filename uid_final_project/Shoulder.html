@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shoulder Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Shoulder Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Shoulder Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for shoulder exercises
+    const exercises = [
+      {
+        "id": "801",
+        "externalResourceId": 8001,
+        "name": "Dumbbell Shoulder Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/120/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Shoulder Press is a compound exercise that targets the deltoids and triceps. Performed seated or standing, it builds shoulder strength and stability, ideal for all fitness levels.",
+        "level": "beginner",
+        "slug": "dumbbell-shoulder-press",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "802",
+        "externalResourceId": 8002,
+        "name": "Dumbbell Front Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/109/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Front Raise is an isolation exercise that targets the anterior deltoids. Lifting dumbbells forward enhances shoulder definition and is suitable for beginners.",
+        "level": "beginner",
+        "slug": "dumbbell-front-raise",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "803",
+        "externalResourceId": 8003,
+        "name": "Dumbbell Shoulder Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/121/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Shoulder Raise is an isolation exercise that targets the medial deltoids. Raising dumbbells to the sides builds shoulder width and stability, suitable for beginners.",
+        "level": "beginner",
+        "slug": "dumbbell-shoulder-raise",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "804",
+        "externalResourceId": 8004,
+        "name": "Cable Lateral Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/65/images/landscape/0_960x540.jpg",
+        "description": "The Cable Lateral Raise is an isolation exercise that targets the medial deltoids with constant tension. Using a cable machine, it enhances shoulder definition and control.",
+        "level": "intermediate",
+        "slug": "cable-lateral-raise",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "805",
+        "externalResourceId": 8005,
+        "name": "Dumbbell Rear Delt Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/117/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Rear Delt Raise is an isolation exercise that targets the posterior deltoids. Performed bent-over or seated, it improves shoulder balance and posture.",
+        "level": "intermediate",
+        "slug": "dumbbell-rear-delt-raise",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "806",
+        "externalResourceId": 8006,
+        "name": "Dumbbell Lateral Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/114/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Lateral Raise is an isolation exercise that targets the medial deltoids. Lifting dumbbells to the sides enhances shoulder width and is effective for all levels.",
+        "level": "beginner",
+        "slug": "dumbbell-lateral-raise",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "807",
+        "externalResourceId": 8007,
+        "name": "Dumbbell Back Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/25/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Back Fly is an isolation exercise that targets the posterior deltoids and upper back. It strengthens the rear shoulders, improving posture and shoulder stability.",
+        "level": "intermediate",
+        "slug": "dumbbell-back-fly",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "808",
+        "externalResourceId": 8008,
+        "name": "Barbell Shoulder Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/39/images/landscape/0_960x540.jpg",
+        "description": "The Barbell Shoulder Press is a compound exercise that targets the deltoids and triceps. Performed with a barbell, it allows for heavy loading to build shoulder strength and mass.",
+        "level": "intermediate",
+        "slug": "barbell-shoulder-press",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          },
+          {
+            "externalResourceId": 33,
+            "name": "Squat Rack",
+            "id": "34",
+            "imageUrl": "https://equipment-pngs.fitbod.me/33.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "809",
+        "externalResourceId": 8009,
+        "name": "Arnold Dumbbell Press",
+        "imageUrl": "https://app-media.fitbod.me/v2/16/images/landscape/0_960x540.jpg",
+        "description": "The Arnold Dumbbell Press is a compound exercise that targets all three deltoid heads. Its rotational movement increases range of motion, enhancing shoulder development and strength.",
+        "level": "intermediate",
+        "slug": "arnold-dumbbell-press",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      },
+      {
+        "id": "810",
+        "externalResourceId": 8010,
+        "name": "Cable Face Pull",
+        "imageUrl": "https://app-media.fitbod.me/v2/138/images/landscape/0_960x540.jpg",
+        "description": "The Cable Face Pull is an isolation exercise that targets the posterior deltoids and traps. Using a cable machine, it improves shoulder health and posture with controlled pulling.",
+        "level": "intermediate",
+        "slug": "cable-face-pull",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["shoulders"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

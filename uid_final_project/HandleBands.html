@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handle Band Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Handle Band Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Handle Band Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for handle band exercises
+    const exercises = [
+      {
+        "id": "2301",
+        "externalResourceId": 23001,
+        "name": "Handle Band Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/574/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Biceps Curl is an isolation exercise that targets the biceps. Curling the handles upward against the band’s resistance builds arm strength and definition, ideal for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "2302",
+        "externalResourceId": 23002,
+        "name": "Handle Band Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/589/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Triceps Extension is an isolation exercise that targets the triceps. Extending the handles downward or overhead against the band’s resistance strengthens the triceps, suitable for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2303",
+        "externalResourceId": 23003,
+        "name": "Handle Band Pec Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/579/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Pec Fly is an isolation exercise that targets the chest. Bringing the handles together in a fly motion against the band’s resistance enhances chest definition, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "handle-band-pec-fly",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest"]
+      },
+      {
+        "id": "2304",
+        "externalResourceId": 23004,
+        "name": "Handle Band Bent-Over Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/573/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Bent-Over Row is a compound exercise that targets the lats and upper back. Pulling the handles toward the torso while bent over strengthens the back, suitable for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-bent-over-row",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2305",
+        "externalResourceId": 23005,
+        "name": "Handle Band Lat Pulldown",
+        "imageUrl": "https://app-media.fitbod.me/v2/577/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Lat Pulldown is a compound exercise that targets the lats. Pulling the handles downward from an overhead anchor mimics a lat pulldown, building back strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "handle-band-lat-pulldown",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats"]
+      },
+      {
+        "id": "2306",
+        "externalResourceId": 23006,
+        "name": "Handle Band Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/582/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Row is a compound exercise that targets the lats and upper back. Pulling the handles toward the torso in a standing position strengthens the back and improves posture, ideal for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-row",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2307",
+        "externalResourceId": 23007,
+        "name": "Handle Band Rear Deltoid Fly",
+        "imageUrl": "https://app-media.fitbod.me/v2/580/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Rear Deltoid Fly is an isolation exercise that targets the rear deltoids. Pulling the handles outward in a fly motion strengthens the rear shoulders, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "handle-band-rear-deltoid-fly",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["rear deltoids"]
+      },
+      {
+        "id": "2308",
+        "externalResourceId": 23008,
+        "name": "Handle Band Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/585/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Squat is a compound exercise that targets the quads and glutes. Squatting while holding the handles against the band’s resistance enhances lower body strength, ideal for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-squat",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes"]
+      },
+      {
+        "id": "2309",
+        "externalResourceId": 23009,
+        "name": "Handle Band Forward Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/576/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Forward Raise is an isolation exercise that targets the front deltoids. Raising the handles forward against the band’s resistance strengthens the front shoulders, suitable for beginners.",
+        "level": "beginner",
+        "slug": "handle-band-forward-raise",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["front deltoids"]
+      },
+      {
+        "id": "2310",
+        "externalResourceId": 23010,
+        "name": "Handle Band Lateral Raise",
+        "imageUrl": "https://app-media.fitbod.me/v2/578/images/landscape/0_960x540.jpg",
+        "description": "The Handle Band Lateral Raise is an isolation exercise that targets the lateral deltoids. Raising the handles outward to the sides against the band’s resistance builds shoulder strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "handle-band-lateral-raise",
+        "equipment": [
+          {
+            "externalResourceId": 64,
+            "name": "Handle Band",
+            "id": "65",
+            "imageUrl": "https://equipment-pngs.fitbod.me/64.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lateral deltoids"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

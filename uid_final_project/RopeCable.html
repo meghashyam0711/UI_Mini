@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rope Cable Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Rope Cable Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Rope Cable Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for rope cable exercises
+    const exercises = [
+      {
+        "id": "2001",
+        "externalResourceId": 20001,
+        "name": "Cable Rope Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/295/images/landscape/0_960x540.jpg",
+        "description": "The Cable Rope Triceps Extension is an isolation exercise that targets the triceps. Extending the arms downward with a rope attachment on a high pulley builds triceps strength, ideal for beginners.",
+        "level": "beginner",
+        "slug": "cable-rope-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2002",
+        "externalResourceId": 20002,
+        "name": "Cable Triceps Pushdown",
+        "imageUrl": "https://app-media.fitbod.me/v2/401/images/landscape/0_960x540.jpg",
+        "description": "The Cable Triceps Pushdown is an isolation exercise that targets the triceps. Pushing the rope downward with a high pulley enhances triceps definition, suitable for beginners.",
+        "level": "beginner",
+        "slug": "cable-triceps-pushdown",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2003",
+        "externalResourceId": 20003,
+        "name": "Cable Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/529/images/landscape/0_960x540.jpg",
+        "description": "The Cable Biceps Curl is an isolation exercise that targets the biceps. Curling the rope upward with a low pulley builds arm strength and size, ideal for beginners.",
+        "level": "beginner",
+        "slug": "cable-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "2004",
+        "externalResourceId": 20004,
+        "name": "Cable Crunch",
+        "imageUrl": "https://app-media.fitbod.me/v2/62/images/landscape/0_960x540.jpg",
+        "description": "The Cable Crunch is an isolation exercise that targets the abs. Pulling the rope downward while kneeling with a high pulley strengthens the core and enhances abdominal definition, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-crunch",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2005",
+        "externalResourceId": 20005,
+        "name": "Triceps Overhead Extension with Rope",
+        "imageUrl": "https://app-media.fitbod.me/v2/399/images/landscape/0_960x540.jpg",
+        "description": "The Triceps Overhead Extension with Rope is an isolation exercise that targets the triceps. Extending the rope overhead with a high pulley isolates the long head of the triceps, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "triceps-overhead-extension-with-rope",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2006",
+        "externalResourceId": 20006,
+        "name": "Single-Arm Cable Side Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/2066/images/landscape/0_960x540.jpg",
+        "description": "The Single-Arm Cable Side Triceps Extension is a unilateral isolation exercise that targets the triceps. Extending the rope sideways with a high pulley corrects imbalances and enhances triceps strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-arm-cable-side-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2007",
+        "externalResourceId": 20007,
+        "name": "Single-Arm Underhand Cable Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/2059/images/landscape/0_960x540.jpg",
+        "description": "The Single-Arm Underhand Cable Triceps Extension is a unilateral isolation exercise that targets the triceps. Extending the rope downward with an underhand grip emphasizes the medial head of the triceps, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-arm-underhand-cable-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2008",
+        "externalResourceId": 20008,
+        "name": "Cable Underhand Triceps Pulldown",
+        "imageUrl": "https://app-media.fitbod.me/v2/2098/images/landscape/0_960x540.jpg",
+        "description": "The Cable Underhand Triceps Pulldown is an isolation exercise that targets the triceps. Pulling the rope downward with an underhand grip enhances triceps engagement, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "cable-underhand-triceps-pulldown",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2009",
+        "externalResourceId": 20009,
+        "name": "Single-Hand High Cable Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/2096/images/landscape/0_960x540.jpg",
+        "description": "The Single-Hand High Cable Triceps Extension is a unilateral isolation exercise that targets the triceps. Extending one side of the rope downward with a high pulley improves triceps strength and balance, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "single-hand-high-cable-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2010",
+        "externalResourceId": 20010,
+        "name": "Behind-the-Back Cable Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/2093/images/landscape/0_960x540.jpg",
+        "description": "The Behind-the-Back Cable Biceps Curl is an isolation exercise that targets the biceps. Curling the rope behind the body with a low pulley isolates the biceps and enhances arm definition, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "behind-the-back-cable-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          },
+          {
+            "externalResourceId": 60,
+            "name": "Rope Attachment",
+            "id": "61",
+            "imageUrl": "https://equipment-pngs.fitbod.me/60.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

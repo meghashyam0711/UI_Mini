@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Schedules - FITGEN-Z</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            background-color: #14141c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #d90057;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .bg-fitgenz {
+            background-color: #d90057;
+        }
+        .hover\:bg-fitgenz-hover:hover {
+            background-color: #b70047;
+        }
+        .text-fitgenz {
+            color: #d90057;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .workout-image {
+            transition: transform 0.3s ease;
+        }
+        .workout-image:hover {
+            transform: scale(1.05);
+        }
+        details summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #d90057;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+        details[open] summary {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState } = React;
+
+        function Header() {
+            return (
+                <header>
+                    <h1>FITGEN-Z</h1>
+                    <nav>
+                        <a href="home page main.html">Home</a>
+                        <a href="help.html">Help</a>
+                    </nav>
+                </header>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer>
+                    <div>© 2024 FitGen-Z.</div>
+                    <div>
+                        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+                    </div>
+                </footer>
+            );
+        }
+
+        function WorkoutSchedulesPage() {
+            return (
+                <div>
+                    <Header />
+                    <main className="p-8">
+                        <h2 className="text-4xl italic font-bold text-gray-900 text-center mb-12">Workout Schedules</h2>
+
+                        {/* Beginner Schedule */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Beginner Schedule</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <img
+                                    src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                    alt="Beginner workout"
+                                    className="w-full h-48 object-cover rounded-md mb-4 workout-image"
+                                />
+                                <p className="text-gray-700"><strong>Weekly Single-Muscle Split</strong></p>
+                                <p className="text-gray-700"><strong>Format:</strong> 3 sets per exercise, 13 reps per set, 1.5–2 min rest between sets. Train close to failure with good form.</p>
+                                <p className="text-gray-700"><strong>Warm-up:</strong> 5–10 min light cardio + 1–2 warm-up sets per muscle.</p>
+                                <div className="mt-4">
+                                    <details open>
+                                        <summary>Monday – Chest</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Machine Chest Press</li>
+                                            <li>Dumbbell Flat Bench Press</li>
+                                            <li>Incline Machine Press</li>
+                                            <li>Pec Deck (Machine Fly)</li>
+                                            <li>Cable Fly (Low-to-High)</li>
+                                            <li>Push-Ups (Assisted if needed)</li>
+                                            <li>Chest Dips (Assisted or Bench)</li>
+                                            <li>Incline Dumbbell Fly</li>
+                                            <li>Decline Pushups</li>
+                                            <li>Cable Crossover (Mid to Low)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Tuesday – Back</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Lat Pulldown</li>
+                                            <li>Machine Row</li>
+                                            <li>Dumbbell Row</li>
+                                            <li>Seated Cable Row</li>
+                                            <li>Straight-Arm Pulldown</li>
+                                            <li>Chest-Supported T-Bar Row</li>
+                                            <li>Reverse Pec Deck</li>
+                                            <li>Band Pull-Aparts</li>
+                                            <li>Barbell Shrug</li>
+                                            <li>Face Pulls</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Wednesday – Shoulders</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Machine Overhead Press</li>
+                                            <li>Dumbbell Lateral Raise</li>
+                                            <li>Dumbbell Front Raise</li>
+                                            <li>Cable Lateral Raise</li>
+                                            <li>Rear Delt Fly (Machine)</li>
+                                            <li>Arnold Press</li>
+                                            <li>Dumbbell Shrug</li>
+                                            <li>Upright Row (Cable or Barbell)</li>
+                                            <li>Barbell Overhead Press (light)</li>
+                                            <li>Face Pulls</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Thursday – Legs</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Leg Press</li>
+                                            <li>Leg Extension</li>
+                                            <li>Seated Leg Curl</li>
+                                            <li>Glute Bridge</li>
+                                            <li>Bodyweight Squats</li>
+                                            <li>Dumbbell Romanian Deadlift</li>
+                                            <li>Standing Calf Raise</li>
+                                            <li>Seated Calf Raise</li>
+                                            <li>Walking Lunges (Bodyweight)</li>
+                                            <li>Goblet Squat</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Friday – Arms (Biceps + Triceps)</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Cable Preacher Curl</li>
+                                            <li>Dumbbell Hammer Curl</li>
+                                            <li>Barbell Curl</li>
+                                            <li>Concentration Curl</li>
+                                            <li>Cable Rope Curl</li>
+                                            <li>Triceps Pushdown (Rope)</li>
+                                            <li>Overhead Triceps Extension (Dumbbell)</li>
+                                            <li>Close-Grip Push-Ups</li>
+                                            <li>Skullcrushers (EZ Bar)</li>
+                                            <li>Triceps Kickbacks</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Saturday – Abs/Core (Optional)</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Cable Crunches</li>
+                                            <li>Leg Raises</li>
+                                            <li>Planks</li>
+                                            <li>Ab Wheel</li>
+                                            <li>Russian Twists</li>
+                                            <li>Decline Sit-ups</li>
+                                            <li>Hanging Knee Raises</li>
+                                            <li>Machine Ab Crunch</li>
+                                            <li>Side Plank</li>
+                                            <li>Seated Twists</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Sunday – Rest</summary>
+                                        <p className="text-gray-700">Rest and recover.</p>
+                                    </details>
+                                    <p className="mt-4 text-gray-700"><strong>Tips:</strong></p>
+                                    <ul className="list-disc pl-5 text-gray-700">
+                                        <li>Stick to this plan for 4–6 weeks to evaluate progress.</li>
+                                        <li>Track sleep, diet, and energy levels to tweak training volume.</li>
+                                        <li>Focus on mastering technique and controlled movement.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Intermediate Schedule */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Intermediate Schedule</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <img
+                                    src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                    alt="Intermediate workout"
+                                    className="w-full h-48 object-cover rounded-md mb-4 workout-image"
+                                />
+                                <p className="text-gray-700"><strong>Weekly Single-Muscle Split</strong></p>
+                                <p className="text-gray-700"><strong>Format:</strong> 3 sets per exercise, 13 reps per set, 90–120s rest between sets. Train close to failure with good form.</p>
+                                <div className="mt-4">
+                                    <details open>
+                                        <summary>Monday – Chest</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Flat Bench Press</li>
+                                            <li>Incline Dumbbell Press</li>
+                                            <li>Machine Chest Press</li>
+                                            <li>Dumbbell Fly (Flat)</li>
+                                            <li>Cable Fly (Low-to-High)</li>
+                                            <li>Incline Machine Press</li>
+                                            <li>Dips (Chest-focused)</li>
+                                            <li>Push-Ups (Weighted or Decline)</li>
+                                            <li>Pec Deck Machine</li>
+                                            <li>Cable Crossover (Mid-level)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Tuesday – Back</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Weighted Pull-Ups or Lat Pulldown</li>
+                                            <li>Barbell Bent Over Row</li>
+                                            <li>Seated Cable Row</li>
+                                            <li>Chest-Supported T-Bar Row</li>
+                                            <li>Dumbbell Row (Heavy)</li>
+                                            <li>Machine Row</li>
+                                            <li>Straight-Arm Pulldown</li>
+                                            <li>Face Pulls</li>
+                                            <li>Barbell Shrug</li>
+                                            <li>Reverse Pec Deck</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Wednesday – Shoulders</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Overhead Press</li>
+                                            <li>Dumbbell Lateral Raise</li>
+                                            <li>Rear Delt Fly (Machine or DB)</li>
+                                            <li>Arnold Press</li>
+                                            <li>Dumbbell Front Raise</li>
+                                            <li>Upright Row (EZ Bar)</li>
+                                            <li>Cable Lateral Raise</li>
+                                            <li>Cable Rear Delt Pull</li>
+                                            <li>Dumbbell Shrugs</li>
+                                            <li>Incline Y-Raise (Light DBs)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Thursday – Legs</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Back Squat</li>
+                                            <li>Romanian Deadlift (Barbell or Dumbbell)</li>
+                                            <li>Leg Press</li>
+                                            <li>Walking Lunges (Dumbbells)</li>
+                                            <li>Seated Leg Curl</li>
+                                            <li>Leg Extension</li>
+                                            <li>Bulgarian Split Squat</li>
+                                            <li>Glute Bridge or Hip Thrust</li>
+                                            <li>Standing Calf Raise</li>
+                                            <li>Seated Calf Raise</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Friday – Arms (Biceps + Triceps)</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Curl</li>
+                                            <li>Preacher Curl (Machine or EZ Bar)</li>
+                                            <li>Cable Rope Curl</li>
+                                            <li>Dumbbell Hammer Curl</li>
+                                            <li>Concentration Curl</li>
+                                            <li>Skullcrushers (EZ Bar)</li>
+                                            <li>Triceps Pushdown (Rope)</li>
+                                            <li>Overhead Triceps Extension (Cable or Dumbbell)</li>
+                                            <li>Close-Grip Bench Press</li>
+                                            <li>Dips (Triceps-focused)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Saturday – Core / Active Recovery</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Cable Crunch</li>
+                                            <li>Hanging Leg Raise</li>
+                                            <li>Decline Sit-Ups</li>
+                                            <li>Russian Twists</li>
+                                            <li>Weighted Plank</li>
+                                            <li>Side Plank</li>
+                                            <li>Ab Wheel Rollouts</li>
+                                            <li>Machine Ab Crunch</li>
+                                            <li>V-Ups</li>
+                                            <li>Cable Oblique Twists</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Sunday – Rest or Light Cardio</summary>
+                                        <p className="text-gray-700">Rest or light cardio (e.g., walking, cycling).</p>
+                                    </details>
+                                    <p className="mt-4 text-gray-700"><strong>Tips:</strong></p>
+                                    <ul className="list-disc pl-5 text-gray-700">
+                                        <li>Stick with this for 6–8 weeks.</li>
+                                        <li>Track weights, reps, and fatigue.</li>
+                                        <li>Adjust volume if needed (6–12 weekly sets per muscle).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Expert Schedule */}
+                        <div className="fade-in">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Expert Schedule</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <img
+                                    src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                    alt="Expert workout"
+                                    className="w-full h-48 object-cover rounded-md mb-4 workout-image"
+                                />
+                                <p className="text-gray-700"><strong>Weekly Two-Muscle Split</strong></p>
+                                <p className="text-gray-700"><strong>Format:</strong> 3 sets per exercise, 13 reps per set, 90–150s rest for compounds, 60–90s for isolation. Train close to failure (0–1 RIR).</p>
+                                <div className="mt-4">
+                                    <details open>
+                                        <summary>Monday – Chest + Biceps</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Bench Press</li>
+                                            <li>Incline Dumbbell Press</li>
+                                            <li>Cable Fly (Low-to-High)</li>
+                                            <li>Machine Chest Press</li>
+                                            <li>Pec Deck (Mid-range)</li>
+                                            <li>Barbell Curl</li>
+                                            <li>Cable Preacher Curl</li>
+                                            <li>Dumbbell Incline Curl</li>
+                                            <li>Concentration Curl</li>
+                                            <li>Hammer Curl (Rope)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Tuesday – Back + Triceps</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Weighted Pull-Up</li>
+                                            <li>Chest-Supported Row (Machine or DB)</li>
+                                            <li>Barbell Bent Row</li>
+                                            <li>Lat Pulldown (Different grip from Pull-up)</li>
+                                            <li>Straight Arm Cable Pulldown</li>
+                                            <li>Skullcrusher (EZ Bar)</li>
+                                            <li>Cable Rope Triceps Pushdown</li>
+                                            <li>Overhead Triceps Extension (Cable)</li>
+                                            <li>Dips (Triceps-biased)</li>
+                                            <li>Close-Grip Bench Press</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Wednesday – Quads + Calves</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Back Squat</li>
+                                            <li>Leg Press</li>
+                                            <li>Walking Lunges</li>
+                                            <li>Bulgarian Split Squat</li>
+                                            <li>Leg Extension (Pause at top)</li>
+                                            <li>Standing Calf Raise</li>
+                                            <li>Seated Calf Raise</li>
+                                            <li>Donkey Calf Raise (if available)</li>
+                                            <li>Leg Press Calf Raise</li>
+                                            <li>Tibialis Raise (machine or band)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Thursday – Shoulders + Hamstrings</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Overhead Press</li>
+                                            <li>Dumbbell Lateral Raise</li>
+                                            <li>Rear Delt Fly (Machine or Cable)</li>
+                                            <li>Cable Lateral Raise</li>
+                                            <li>Upright Row (EZ Bar)</li>
+                                            <li>Romanian Deadlift (Barbell or Dumbbell)</li>
+                                            <li>Seated Leg Curl</li>
+                                            <li>Nordic Ham Curl (Assisted if needed)</li>
+                                            <li>Cable Kickback (Glute-hamstring tie-in)</li>
+                                            <li>Glute-Ham Raise or Machine Curl</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Friday – Chest + Back (Density Day)</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Incline Machine Press</li>
+                                            <li>Flat Dumbbell Press</li>
+                                            <li>Pull-Ups (Wide or Neutral)</li>
+                                            <li>T-Bar Row</li>
+                                            <li>Decline Push-Ups (Bodyweight burnout)</li>
+                                            <li>Face Pulls</li>
+                                            <li>Dumbbell Pullover</li>
+                                            <li>Cable Crossover</li>
+                                            <li>Barbell Shrug</li>
+                                            <li>Dead Hang (Grip work)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Saturday – Arms + Delts (Pump Focused)</summary>
+                                        <ul className="list-disc pl-5 text-gray-700">
+                                            <li>Barbell Curl</li>
+                                            <li>Cable Rope Curl</li>
+                                            <li>Overhead Cable Curl</li>
+                                            <li>Concentration Curl</li>
+                                            <li>Triceps Pushdown</li>
+                                            <li>Overhead Dumbbell Extension</li>
+                                            <li>Dumbbell Lateral Raise (Drop Sets)</li>
+                                            <li>Rear Delt Cable Fly</li>
+                                            <li>Upright Row</li>
+                                            <li>Face Pull (Extra)</li>
+                                        </ul>
+                                    </details>
+                                    <details>
+                                        <summary>Sunday – Rest or Active Recovery</summary>
+                                        <p className="text-gray-700">Light cardio, stretching, foam rolling, walking.</p>
+                                    </details>
+                                    <p className="mt-4 text-gray-700"><strong>Notes:</strong></p>
+                                    <ul className="list-disc pl-5 text-gray-700">
+                                        <li>Hits ~10 sets per muscle group/week.</li>
+                                        <li>Shoulder and back volume overlap helps hit rear delts and traps twice.</li>
+                                        <li>Push intensity via load progression and controlled tempo.</li>
+                                        <li>Consider advanced techniques: supersets, myo-reps, rest-pause.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<WorkoutSchedulesPage />);
+    </script>
+</body>
+</html>

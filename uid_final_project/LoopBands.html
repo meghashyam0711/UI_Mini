@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loop Band Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Loop Band Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Loop Band Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for loop band exercises
+    const exercises = [
+      {
+        "id": "2501",
+        "externalResourceId": 25001,
+        "name": "Loop Band Shoulder Squeeze",
+        "imageUrl": "https://app-media.fitbod.me/v2/584/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Shoulder Squeeze is an isolation exercise that targets the rear deltoids and upper back. Squeezing the band apart at shoulder level strengthens the shoulders and improves posture, ideal for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-shoulder-squeeze",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["rear deltoids", "upper back"]
+      },
+      {
+        "id": "2502",
+        "externalResourceId": 25002,
+        "name": "Loop Band Straight-Arm Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/797/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Straight-Arm Triceps Extension is an isolation exercise that targets the triceps. Extending the arms downward against the band’s resistance builds triceps strength and definition, suitable for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-straight-arm-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2503",
+        "externalResourceId": 25003,
+        "name": "Loop Band Biceps Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/773/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Biceps Curl is an isolation exercise that targets the biceps. Curling the band upward while anchored underfoot strengthens the biceps and enhances arm definition, ideal for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-biceps-curl",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "2504",
+        "externalResourceId": 25004,
+        "name": "Loop Band Bent-Over Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/781/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Bent-Over Row is a compound exercise that targets the lats and upper back. Pulling the band toward the torso while bent over strengthens the back and improves posture, suitable for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-bent-over-row",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2505",
+        "externalResourceId": 25005,
+        "name": "Loop Band Good Morning",
+        "imageUrl": "https://app-media.fitbod.me/v2/770/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Good Morning is a compound exercise that targets the hamstrings and glutes. Hinging at the hips with the band around the shoulders strengthens the posterior chain, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "loop-band-good-morning",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["hamstrings", "glutes"]
+      },
+      {
+        "id": "2506",
+        "externalResourceId": 25006,
+        "name": "Loop Band Single-Arm Triceps Extension",
+        "imageUrl": "https://app-media.fitbod.me/v2/788/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Single-Arm Triceps Extension is an isolation exercise that targets the triceps. Extending one arm overhead against the band’s resistance enhances triceps strength and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "loop-band-single-arm-triceps-extension",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["triceps"]
+      },
+      {
+        "id": "2507",
+        "externalResourceId": 25007,
+        "name": "Loop Band Hammer Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/774/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Hammer Curl is an isolation exercise that targets the biceps and forearms. Curling the band with a neutral grip strengthens the biceps and brachialis, ideal for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-hammer-curl",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps", "forearms"]
+      },
+      {
+        "id": "2508",
+        "externalResourceId": 25008,
+        "name": "Loop Band Seated Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/778/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Seated Row is a compound exercise that targets the lats and upper back. Pulling the band toward the torso while seated strengthens the back and enhances posture, ideal for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-seated-row",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "upper back"]
+      },
+      {
+        "id": "2509",
+        "externalResourceId": 25009,
+        "name": "Loop Band Pull-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/766/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Pull-Up is a compound exercise that targets the lats and biceps. Using the band to assist in pulling the body upward builds upper body strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "loop-band-pull-up",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["lats", "biceps"]
+      },
+      {
+        "id": "2510",
+        "externalResourceId": 25010,
+        "name": "Loop Band Side Step",
+        "imageUrl": "https://app-media.fitbod.me/v2/782/images/landscape/0_960x540.jpg",
+        "description": "The Loop Band Side Step is a dynamic exercise that targets the glutes and abductors. Stepping laterally against the band’s resistance strengthens the hips and improves lower body stability, ideal for beginners.",
+        "level": "beginner",
+        "slug": "loop-band-side-step",
+        "equipment": [
+          {
+            "externalResourceId": 66,
+            "name": "Loop Band",
+            "id": "67",
+            "imageUrl": "https://equipment-pngs.fitbod.me/66.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes", "abductors"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

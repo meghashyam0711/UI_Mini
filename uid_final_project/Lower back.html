@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lower Back Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Lower Back Exercises</h2>
+    <div class="section-title">Top 10 Lower Back Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    const exercises = [
+      {
+        name: "Superman",
+        imageUrl: "https://app-media.fitbod.me/v2/382/images/landscape/0_960x540.jpg",
+        description: "The Superman is a bodyweight movement that targets the lower back and glutes by simulating a flying position. Great for improving posture and spinal endurance.",
+        level: "beginner",
+        equipment: ["None"]
+      },
+      {
+        name: "Seated Back Extension",
+        imageUrl: "https://app-media.fitbod.me/v2/300/images/landscape/0_960x540.jpg",
+        description: "Performed on a dedicated machine, this move isolates the lower back and provides controlled resistance for muscle activation and strengthening.",
+        level: "intermediate",
+        equipment: ["Back Extension Machine"]
+      },
+      {
+        name: "Back Extension",
+        imageUrl: "https://app-media.fitbod.me/v2/24/images/landscape/0_960x540.jpg",
+        description: "Using a Roman chair or hyperextension bench, this exercise targets spinal erectors while improving core control and stability.",
+        level: "beginner",
+        equipment: ["Roman Chair"]
+      },
+      {
+        name: "Stiff-Legged Barbell Good Morning",
+        imageUrl: "https://app-media.fitbod.me/v2/376/images/landscape/0_960x540.jpg",
+        description: "A barbell hinge movement focusing on the hamstrings and lower back. Excellent for building strength and increasing flexibility.",
+        level: "advanced",
+        equipment: ["Barbell"]
+      },
+      {
+        name: "Alternating Superman",
+        imageUrl: "https://app-media.fitbod.me/v2/2013/images/landscape/0_960x540.jpg",
+        description: "A dynamic version of the Superman exercise, alternating arm and leg lifts for coordination, spinal stability, and strength.",
+        level: "beginner",
+        equipment: ["None"]
+      },
+      {
+        name: "Incline Back Extension",
+        imageUrl: "https://app-media.fitbod.me/v2/2101/images/landscape/0_960x540.jpg",
+        description: "Performed on an incline bench, this targets the lumbar spine through a full range of motion to improve muscle tone and endurance.",
+        level: "intermediate",
+        equipment: ["Incline Bench"]
+      },
+      {
+        name: "Cat Cow",
+        imageUrl: "https://app-media.fitbod.me/v2/559/images/landscape/0_960x540.jpg",
+        description: "A yoga-based mobility movement that improves spinal flexibility, loosens up the back, and relieves tension.",
+        level: "beginner",
+        equipment: ["Yoga Mat"]
+      },
+      {
+        name: "Superman with Scaption",
+        imageUrl: "https://app-media.fitbod.me/v2/764/images/landscape/0_960x540.jpg",
+        description: "A variation of the Superman with arms lifted in a Y-shape. It strengthens lower back and shoulders for postural balance.",
+        level: "intermediate",
+        equipment: ["None"]
+      },
+      {
+        name: "Rack Pulls",
+        imageUrl: "https://app-media.fitbod.me/v2/283/images/landscape/0_960x540.jpg",
+        description: "A deadlift variation starting from the rack, this compound lift builds massive lower back strength and total-body power.",
+        level: "advanced",
+        equipment: ["Barbell", "Rack"]
+      },
+      {
+        name: "Reverse Leg Crossover",
+        imageUrl: "https://app-media.fitbod.me/v2/496/images/landscape/0_960x540.jpg",
+        description: "A mobility and activation move targeting the lower back, hips, and core. Great for spinal rotation and back relief.",
+        level: "beginner",
+        equipment: ["Mat"]
+      }
+    ];
+
+    const grid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(ex => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${ex.name}</h3>
+        <img src="${ex.imageUrl}" alt="${ex.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${ex.description}</p>
+        <p><strong>Level:</strong> <span class="level">${ex.level.charAt(0).toUpperCase() + ex.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${ex.equipment.join(', ')}</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    grid.appendChild(fragment);
+  </script>
+</body>
+</html>

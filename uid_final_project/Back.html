@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Back Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Back Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Back Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for back exercises
+    const exercises = [
+      {
+        "id": "501",
+        "externalResourceId": 5001,
+        "name": "Lat Pull Down",
+        "imageUrl": "https://app-media.fitbod.me/v2/211/images/landscape/0_960x540.jpg",
+        "description": "The Lat Pull Down is a compound exercise that targets the latissimus dorsi, strengthening the upper back. Performed on a cable machine, it’s ideal for building width and improving pulling strength.",
+        "level": "beginner",
+        "slug": "lat-pull-down",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "502",
+        "externalResourceId": 5002,
+        "name": "Dumbbell Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/119/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Row is a unilateral compound exercise that targets the lats, traps, and rhomboids. It allows for a full range of motion and helps correct strength imbalances between sides.",
+        "level": "intermediate",
+        "slug": "dumbbell-row",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "503",
+        "externalResourceId": 5003,
+        "name": "Cable Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/69/images/landscape/0_960x540.jpg",
+        "description": "The Cable Row is a compound exercise that targets the mid-back, including the lats and rhomboids. The constant tension from the cable machine enhances muscle engagement and pulling strength.",
+        "level": "beginner",
+        "slug": "cable-row",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "504",
+        "externalResourceId": 5004,
+        "name": "Dumbbell Bent Over Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/101/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Bent Over Row is a compound exercise that targets the entire back, emphasizing the lats and traps. The bent-over position increases core engagement for stability.",
+        "level": "intermediate",
+        "slug": "dumbbell-bent-over-row",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "505",
+        "externalResourceId": 5005,
+        "name": "Machine Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/244/images/landscape/0_960x540.jpg",
+        "description": "The Machine Row is a compound exercise that targets the mid-back with a controlled motion. The machine’s fixed path makes it beginner-friendly for building back strength and thickness.",
+        "level": "beginner",
+        "slug": "machine-row",
+        "equipment": [
+          {
+            "externalResourceId": 29,
+            "name": "Row Machine",
+            "id": "30",
+            "imageUrl": "https://equipment-pngs.fitbod.me/29.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "506",
+        "externalResourceId": 5006,
+        "name": "Bent Over Barbell Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/44/images/landscape/0_960x540.jpg",
+        "description": "The Bent Over Barbell Row is a compound exercise that targets the lats, traps, and rhomboids. The barbell allows for heavy loading, making it ideal for building back strength and mass.",
+        "level": "intermediate",
+        "slug": "bent-over-barbell-row",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "507",
+        "externalResourceId": 5007,
+        "name": "Hammerstrength High Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/161/images/landscape/0_960x540.jpg",
+        "description": "The Hammerstrength High Row is a compound exercise that targets the upper back, including the traps and rear delts. The machine’s unique angle enhances upper back development and pulling power.",
+        "level": "intermediate",
+        "slug": "hammerstrength-high-row",
+        "equipment": [
+          {
+            "externalResourceId": 30,
+            "name": "Hammerstrength Machine",
+            "id": "31",
+            "imageUrl": "https://equipment-pngs.fitbod.me/30.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "508",
+        "externalResourceId": 5008,
+        "name": "Hammerstrength ISO Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/163/images/landscape/0_960x540.jpg",
+        "description": "The Hammerstrength ISO Row is a unilateral compound exercise that targets the lats and mid-back. Its independent arm movement allows for balanced strength development and focused muscle activation.",
+        "level": "intermediate",
+        "slug": "hammerstrength-iso-row",
+        "equipment": [
+          {
+            "externalResourceId": 30,
+            "name": "Hammerstrength Machine",
+            "id": "31",
+            "imageUrl": "https://equipment-pngs.fitbod.me/30.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "509",
+        "externalResourceId": 5009,
+        "name": "Incline Dumbbell Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/546/images/landscape/0_960x540.jpg",
+        "description": "The Incline Dumbbell Row is a compound exercise that targets the mid-back and lats while lying face-down on an incline bench. This setup minimizes lower back strain and maximizes back engagement.",
+        "level": "intermediate",
+        "slug": "incline-dumbbell-row",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 54,
+            "name": "Incline Bench",
+            "id": "55",
+            "imageUrl": "https://equipment-pngs.fitbod.me/54.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      },
+      {
+        "id": "510",
+        "externalResourceId": 5010,
+        "name": "Kettlebell Row",
+        "imageUrl": "https://app-media.fitbod.me/v2/736/images/landscape/0_960x540.jpg",
+        "description": "The Kettlebell Row is a compound exercise that targets the lats and mid-back. The kettlebell’s unique shape adds grip challenge, enhancing forearm strength alongside back development.",
+        "level": "intermediate",
+        "slug": "kettlebell-row",
+        "equipment": [
+          {
+            "externalResourceId": 5,
+            "name": "Kettlebell",
+            "id": "6",
+            "imageUrl": "https://equipment-pngs.fitbod.me/5.png"
+          }
+        ],
+        "primaryMuscleGroups": ["back"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

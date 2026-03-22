@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biceps Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Biceps Exercises</h2>
+    <div class="section-title">Explore Our Top 10 Biceps Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for biceps exercises
+    const exercises = [
+      {
+        "id": "201",
+        "externalResourceId": 2001,
+        "name": "Dumbbell Bicep Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/102/images/landscape/0_960x540.jpg",
+        "description": "The Dumbbell Bicep Curl is a fundamental isolation exercise that targets the biceps. Using dumbbells allows for a natural range of motion and helps correct strength imbalances between arms, making it ideal for beginners and advanced lifters alike.",
+        "level": "beginner",
+        "slug": "dumbbell-bicep-curl",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "202",
+        "externalResourceId": 2002,
+        "name": "Hammer Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/158/images/landscape/0_960x540.jpg",
+        "description": "Hammer Curls are an isolation exercise that target the biceps and brachialis, with a neutral grip that also engages the forearms. This variation promotes balanced arm development and enhances grip strength.",
+        "level": "beginner",
+        "slug": "hammer-curls",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "203",
+        "externalResourceId": 2003,
+        "name": "EZ-Bar Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/136/images/landscape/0_960x540.jpg",
+        "description": "EZ-Bar Curls are an isolation exercise that target the biceps with a comfortable grip that reduces wrist strain. The EZ-Bar allows for heavier loads compared to dumbbells, making it great for building bicep size and strength.",
+        "level": "beginner",
+        "slug": "ez-bar-curls",
+        "equipment": [
+          {
+            "externalResourceId": 2,
+            "name": "EZ Bar",
+            "id": "3",
+            "imageUrl": "https://equipment-pngs.fitbod.me/2.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "204",
+        "externalResourceId": 2004,
+        "name": "Barbell Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/31/images/landscape/0_960x540.jpg",
+        "description": "Barbell Curls are a compound exercise that allow for heavy loading to target the biceps. The fixed grip promotes stability, making it an effective choice for maximizing bicep strength and hypertrophy.",
+        "level": "intermediate",
+        "slug": "barbell-curls",
+        "equipment": [
+          {
+            "externalResourceId": 3,
+            "name": "Barbell",
+            "id": "4",
+            "imageUrl": "https://equipment-pngs.fitbod.me/3.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "205",
+        "externalResourceId": 2005,
+        "name": "Seated Temple Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/303/images/landscape/0_960x540.jpg",
+        "description": "Seated Temple Curls are an isolation exercise performed seated, with arms resting against the inner thighs to isolate the biceps. This setup minimizes cheating and ensures strict form for maximum bicep activation.",
+        "level": "intermediate",
+        "slug": "seated-temple-curls",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 52,
+            "name": "Flat Bench",
+            "id": "53",
+            "imageUrl": "https://equipment-pngs.fitbod.me/52.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "206",
+        "externalResourceId": 2006,
+        "name": "Machine Bicep Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/238/images/landscape/0_960x540.jpg",
+        "description": "Machine Bicep Curls are an isolation exercise that provide a controlled range of motion to target the biceps. The machine’s fixed path ensures proper form, making it ideal for beginners or those focusing on muscle contraction.",
+        "level": "beginner",
+        "slug": "machine-bicep-curls",
+        "equipment": [
+          {
+            "externalResourceId": 24,
+            "name": "Bicep Curl Machine",
+            "id": "25",
+            "imageUrl": "https://equipment-pngs.fitbod.me/24.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "207",
+        "externalResourceId": 2007,
+        "name": "Incline Dumbbell Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/178/images/landscape/0_960x540.jpg",
+        "description": "Incline Dumbbell Curls are an isolation exercise performed on an incline bench, which stretches the biceps at the bottom of the movement. This increased range of motion enhances bicep growth and peak development.",
+        "level": "intermediate",
+        "slug": "incline-dumbbell-curl",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          },
+          {
+            "externalResourceId": 54,
+            "name": "Incline Bench",
+            "id": "55",
+            "imageUrl": "https://equipment-pngs.fitbod.me/54.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "208",
+        "externalResourceId": 2008,
+        "name": "Cable Bicep Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/529/images/landscape/0_960x540.jpg",
+        "description": "Cable Bicep Curls are an isolation exercise that maintain constant tension on the biceps throughout the movement. The cable’s versatility allows for various grip and angle adjustments to target different parts of the biceps.",
+        "level": "intermediate",
+        "slug": "cable-bicep-curl",
+        "equipment": [
+          {
+            "externalResourceId": 27,
+            "name": "Cable Machine",
+            "id": "28",
+            "imageUrl": "https://equipment-pngs.fitbod.me/27.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "209",
+        "externalResourceId": 2009,
+        "name": "Preacher Curl",
+        "imageUrl": "https://app-media.fitbod.me/v2/276/images/landscape/0_960x540.jpg",
+        "description": "Preacher Curls are an isolation exercise that use a preacher bench to lock the arms in place, preventing cheating and maximizing bicep engagement. This is excellent for building bicep thickness and definition.",
+        "level": "intermediate",
+        "slug": "preacher-curl",
+        "equipment": [
+          {
+            "externalResourceId": 2,
+            "name": "EZ Bar",
+            "id": "3",
+            "imageUrl": "https://equipment-pngs.fitbod.me/2.png"
+          },
+          {
+            "externalResourceId": 56,
+            "name": "Preacher Bench",
+            "id": "57",
+            "imageUrl": "https://equipment-pngs.fitbod.me/56.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      },
+      {
+        "id": "210",
+        "externalResourceId": 2010,
+        "name": "Cross Body Hammer Curls",
+        "imageUrl": "https://app-media.fitbod.me/v2/3060/images/landscape/0_960x540.jpg",
+        "description": "Cross Body Hammer Curls are a variation of hammer curls that target the biceps and brachialis by curling the dumbbell across the body. This movement enhances arm thickness and forearm strength.",
+        "level": "intermediate",
+        "slug": "cross-body-hammer-curls",
+        "equipment": [
+          {
+            "externalResourceId": 1,
+            "name": "Dumbbells",
+            "id": "2",
+            "imageUrl": "https://equipment-pngs.fitbod.me/1.png"
+          }
+        ],
+        "primaryMuscleGroups": ["biceps"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

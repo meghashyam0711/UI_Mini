@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOSU® Balance Trainer Exercise Guides</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+    header {
+      background-color: #14141c;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      padding: 30px;
+    }
+    h2 {
+      font-style: italic;
+      font-size: 32px;
+      color: #111;
+    }
+    .section-title {
+      margin-top: 50px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #d90057;
+    }
+    .icon-grid {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .icon-grid .item {
+      text-align: center;
+      margin-right: 20px;
+    }
+    .icon-grid img {
+      width: 90px;
+      height: 90px;
+    }
+    .icon-grid a {
+      display: block;
+      color: #d90057;
+      font-weight: bold;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .exercise {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      text-align: left;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .exercise h3 {
+      margin: 0 0 10px;
+      color: #14141c;
+      font-size: 20px;
+    }
+    .exercise img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .exercise p {
+      margin: 5px 0;
+      color: #333;
+    }
+    .exercise .level {
+      color: #d90057;
+      font-weight: bold;
+    }
+    .equipment-list {
+      margin: 10px 0 0;
+      color: #d90057;
+      font-weight: bold;
+    }
+    footer {
+      background-color: #d90057;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer a {
+      color: white;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+    @media (max-width: 600px) {
+      main {
+        padding: 15px;
+      }
+      .exercise-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 24px;
+      }
+      nav a {
+        margin-left: 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>FITGEN-Z</h1>
+    <nav>
+      <a href="EXERCISE.html">Exercises</a>
+      <a href="home page main.html">Home</a>      
+      <a href="help.html">Help</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>BOSU® Balance Trainer Exercises</h2>
+    <div class="section-title">Explore Our Top 10 BOSU® Balance Trainer Workouts</div>
+    <div id="exercise-grid" class="exercise-grid"></div>
+  </main>
+
+  <footer>
+    <div>© 2024 FitGen-Z.</div>
+    <div>
+      <a href="#">Terms & Conditions</a> |
+      <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // JSON data for BOSU® Balance Trainer exercises
+    const exercises = [
+      {
+        "id": "2101",
+        "externalResourceId": 21001,
+        "name": "BOSU® Balance Trainer Crunch",
+        "imageUrl": "https://app-media.fitbod.me/v2/50/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Crunch is an isolation exercise that targets the abs. Performing crunches on the dome side enhances core stability and strengthens the abdominal muscles, ideal for beginners.",
+        "level": "beginner",
+        "slug": "bosu-balance-trainer-crunch",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs"]
+      },
+      {
+        "id": "2102",
+        "externalResourceId": 21002,
+        "name": "BOSU® Balance Trainer Push-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/53/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Push-Up is a compound exercise that targets the chest and triceps. Performing push-ups with hands on the dome side increases stability demands, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-push-up",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps"]
+      },
+      {
+        "id": "2103",
+        "externalResourceId": 21003,
+        "name": "BOSU® Balance Trainer Squat",
+        "imageUrl": "https://app-media.fitbod.me/v2/54/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Squat is a compound exercise that targets the quads and glutes. Squatting on the dome side improves balance and strengthens the lower body, ideal for beginners.",
+        "level": "beginner",
+        "slug": "bosu-balance-trainer-squat",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["quads", "glutes"]
+      },
+      {
+        "id": "2104",
+        "externalResourceId": 21004,
+        "name": "BOSU® Balance Trainer Mountain Climber",
+        "imageUrl": "https://app-media.fitbod.me/v2/51/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Mountain Climber is a dynamic exercise that targets the abs and core. Performing mountain climbers with hands on the dome side boosts cardio and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-mountain-climber",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs", "core"]
+      },
+      {
+        "id": "2105",
+        "externalResourceId": 21005,
+        "name": "BOSU® Balance Trainer Plank",
+        "imageUrl": "https://app-media.fitbod.me/v2/52/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Plank is an isolation exercise that targets the core. Holding a plank with forearms on the dome side enhances stability and strengthens the entire core, ideal for beginners.",
+        "level": "beginner",
+        "slug": "bosu-balance-trainer-plank",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["core"]
+      },
+      {
+        "id": "2106",
+        "externalResourceId": 21006,
+        "name": "BOSU® Balance Trainer Spider-Man Push-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/699/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Spider-Man Push-Up is a compound exercise that targets the chest, triceps, and obliques. Performing push-ups with hands on the dome side while bringing knees to elbows increases core engagement, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-spider-man-push-up",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps", "obliques"]
+      },
+      {
+        "id": "2107",
+        "externalResourceId": 21007,
+        "name": "BOSU® Balance Trainer Dome Push-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/681/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Dome Push-Up is a compound exercise that targets the chest and triceps. Performing push-ups with feet on the dome side challenges stability and upper body strength, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-dome-push-up",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "triceps"]
+      },
+      {
+        "id": "2108",
+        "externalResourceId": 21008,
+        "name": "BOSU® Balance Trainer Braced Frog Kick",
+        "imageUrl": "https://app-media.fitbod.me/v2/674/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Braced Frog Kick is a dynamic exercise that targets the abs and hip flexors. Performing frog kicks with hands on the dome side enhances core strength and stability, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-braced-frog-kick",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["abs", "hip flexors"]
+      },
+      {
+        "id": "2109",
+        "externalResourceId": 21009,
+        "name": "BOSU® Balance Trainer Wide Push-Up",
+        "imageUrl": "https://app-media.fitbod.me/v2/719/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Wide Push-Up is a compound exercise that targets the chest and shoulders. Performing wide-grip push-ups with hands on the dome side increases chest activation and stability, ideal for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-wide-push-up",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["chest", "shoulders"]
+      },
+      {
+        "id": "2110",
+        "externalResourceId": 21010,
+        "name": "BOSU® Balance Trainer Single-Leg Hip Thruster",
+        "imageUrl": "https://app-media.fitbod.me/v2/683/images/landscape/0_960x540.jpg",
+        "description": "The BOSU® Balance Trainer Single-Leg Hip Thruster is a unilateral exercise that targets the glutes. Performing hip thrusters with one foot on the dome side enhances balance and glute strength, suitable for intermediate lifters.",
+        "level": "intermediate",
+        "slug": "bosu-balance-trainer-single-leg-hip-thruster",
+        "equipment": [
+          {
+            "externalResourceId": 62,
+            "name": "BOSU® Balance Trainer",
+            "id": "63",
+            "imageUrl": "https://equipment-pngs.fitbod.me/62.png"
+          }
+        ],
+        "primaryMuscleGroups": ["glutes"]
+      }
+    ];
+
+    // Render exercises to the page
+    const exerciseGrid = document.getElementById('exercise-grid');
+    const fragment = document.createDocumentFragment();
+
+    exercises.forEach(exercise => {
+      const div = document.createElement('div');
+      div.className = 'exercise';
+      div.innerHTML = `
+        <h3>${exercise.name}</h3>
+        <img src="${exercise.imageUrl}" alt="${exercise.name}" onerror="this.src='fallback.jpg'">
+        <p><strong>Description:</strong> ${exercise.description}</p>
+        <p><strong>Level:</strong> <span class="level">${exercise.level.charAt(0).toUpperCase() + exercise.level.slice(1)}</span></p>
+        <p><strong>Equipment:</strong> <span class="equipment-list">${
+          exercise.equipment.length > 0 
+            ? exercise.equipment.map(eq => eq.name).join(', ') 
+            : 'None'
+        }</span></p>
+      `;
+      fragment.appendChild(div);
+    });
+
+    exerciseGrid.appendChild(fragment);
+  </script>
+</body>
+</html>

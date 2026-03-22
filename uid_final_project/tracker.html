@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Tracker - FITGEN-Z</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f8f8f8;
+        }
+        header {
+            background-color: #14141c;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #d90057;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+        .bg-fitgenz {
+            background-color: #d90057;
+        }
+        .hover\:bg-fitgenz-hover:hover {
+            background-color: #b70047;
+        }
+        .text-fitgenz {
+            color: #d90057;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .tracker-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            transition: transform 0.3s ease;
+        }
+        .tracker-image:hover {
+            transform: scale(1.05);
+        }
+        input {
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        button {
+            transition: background-color 0.2s ease;
+        }
+        .favorite-star {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .favorite-star:hover {
+            transform: scale(1.2);
+        }
+        .favorite-star.favorited {
+            color: #d90057;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function Header() {
+            return (
+                <header>
+                    <h1>FITGEN-Z</h1>
+                    <nav>
+                        <a href="home page main.html">Home</a>      
+                        <a href="help.html">Help</a>
+                    </nav>
+                </header>
+            );
+        }
+
+        function Footer() {
+            return (
+                <footer>
+                    <div>© 2024 FitGen-Z.</div>
+                    <div>
+                        <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+                    </div>
+                </footer>
+            );
+        }
+
+        function GymTrackerPage() {
+            const [workouts, setWorkouts] = useState(() => JSON.parse(localStorage.getItem('workouts')) || []);
+            const [exerciseName, setExerciseName] = useState('');
+            const [weight, setWeight] = useState('');
+            const [sets, setSets] = useState('');
+            const [reps, setReps] = useState('');
+            const chartRef = useRef(null);
+            const chartInstanceRef = useRef(null);
+
+            useEffect(() => {
+                localStorage.setItem('workouts', JSON.stringify(workouts));
+                
+                // Destroy previous chart instance if it exists
+                if (chartInstanceRef.current) {
+                    chartInstanceRef.current.destroy();
+                }
+
+                // Create new chart
+                if (chartRef.current) {
+                    const ctx = chartRef.current.getContext('2d');
+                    chartInstanceRef.current = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: workouts.map(w => w.exercise),
+                            datasets: [
+                                {
+                                    label: 'Weight (kg)',
+                                    data: workouts.map(w => w.weight),
+                                    borderColor: '#90EE90',
+                                    backgroundColor: '#90EE90',
+                                    fill: false,
+                                    tension: 0.3
+                                },
+                                {
+                                    label: 'Sets',
+                                    data: workouts.map(w => w.sets),
+                                    borderColor: '#006400',
+                                    backgroundColor: '#006400',
+                                    fill: false,
+                                    tension: 0.3
+                                },
+                                {
+                                    label: 'Reps',
+                                    data: workouts.map(w => w.reps),
+                                    borderColor: '#9ACD32',
+                                    backgroundColor: '#9ACD32',
+                                    fill: false,
+                                    tension: 0.3
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Value',
+                                        color: '#14141c'
+                                    },
+                                    ticks: { color: '#14141c' }
+                                },
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: 'Exercise',
+                                        color: '#14141c'
+                                    },
+                                    ticks: { color: '#14141c' }
+                                }
+                            },
+                            plugins: {
+                                legend: {
+                                    labels: { color: '#14141c' }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                return () => {
+                    if (chartInstanceRef.current) {
+                        chartInstanceRef.current.destroy();
+                    }
+                };
+            }, [workouts]);
+
+            const addWorkout = () => {
+                if (exerciseName && weight && sets && reps) {
+                    const newWorkout = {
+                        id: Date.now(),
+                        exercise: exerciseName,
+                        weight: parseFloat(weight),
+                        sets: parseInt(sets),
+                        reps: parseInt(reps),
+                        date: new Date().toLocaleString(),
+                        isFavorite: false
+                    };
+                    setWorkouts([...workouts, newWorkout]);
+                    setExerciseName('');
+                    setWeight('');
+                    setSets('');
+                    setReps('');
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            };
+
+            const deleteWorkout = (id) => {
+                setWorkouts(workouts.filter(workout => workout.id !== id));
+            };
+
+            const toggleFavorite = (id) => {
+                setWorkouts(workouts.map(workout => ({
+                    ...workout,
+                    isFavorite: workout.id === id ? !workout.isFavorite : false
+                })));
+            };
+
+            const getFavoriteExercise = () => {
+                const favoriteWorkout = workouts.find(workout => workout.isFavorite);
+                return favoriteWorkout ? favoriteWorkout.exercise : 'None';
+            };
+
+            return (
+                <div>
+                    <Header />
+                    <main className="p-8 max-w-4xl mx-auto">
+                        <h2 className="text-4xl italic font-bold text-gray-900 text-center mb-12">Gym Tracker</h2>
+
+                        {/* Log Workout Section */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Log Your Workout</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <img
+                                    src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                                    alt="Gym tracker"
+                                    className="tracker-image mb-4"
+                                />
+                                <div className="flex flex-col md:flex-row gap-4 mb-4">
+                                    <input
+                                        type="text"
+                                        placeholder="Exercise Name (e.g., Bench Press)"
+                                        value={exerciseName}
+                                        onChange={(e) => setExerciseName(e.target.value)}
+                                        className="flex-1"
+                                    />
+                                    <input
+                                        type="number"
+                                        placeholder="Weight (kg)"
+                                        value={weight}
+                                        onChange={(e) => setWeight(e.target.value)}
+                                        className="w-28"
+                                    />
+                                    <input
+                                        type="number"
+                                        placeholder="Sets"
+                                        value={sets}
+                                        onChange={(e) => setSets(e.target.value)}
+                                        className="w-20"
+                                    />
+                                    <input
+                                        type="number"
+                                        placeholder="Reps"
+                                        value={reps}
+                                        onChange={(e) => setReps(e.target.value)}
+                                        className="w-20"
+                                    />
+                                    <button
+                                        onClick={addWorkout}
+                                        className="bg-fitgenz text-white px-4 py-2 rounded-md hover:bg-fitgenz-hover"
+                                    >
+                                        Add Workout
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Recent Workouts Section */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Recent Workouts</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                {workouts.length === 0 ? (
+                                    <p className="text-gray-700">No workouts logged yet.</p>
+                                ) : (
+                                    workouts.map(workout => (
+                                        <div key={workout.id} className="flex justify-between items-center mb-4 border-b pb-2">
+                                            <div className="flex items-center gap-2">
+                                                <span
+                                                    className={`favorite-star ${workout.isFavorite ? 'favorited' : ''}`}
+                                                    onClick={() => toggleFavorite(workout.id)}
+                                                >
+                                                    ⭐
+                                                </span>
+                                                <span className="text-gray-700">
+                                                    {workout.exercise}: {workout.weight}kg, {workout.sets} sets, {workout.reps} reps ({workout.date})
+                                                </span>
+                                            </div>
+                                            <button
+                                                onClick={() => deleteWorkout(workout.id)}
+                                                className="bg-gray-900 text-white px-3 py-1 rounded-md hover:bg-gray-800"
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Progress Summary Section */}
+                        <div className="fade-in mb-12">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Progress Summary</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <p className="text-gray-700">Total Workouts: <span className="font-bold">{workouts.length}</span></p>
+                                <p className="text-gray-700">Favorite Exercise: <span className="font-bold">{getFavoriteExercise()}</span></p>
+                            </div>
+                        </div>
+
+                        {/* Workout Graph Section */}
+                        <div className="fade-in">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-4">Workout Progress Graph</h3>
+                            <div className="bg-white p-6 rounded-lg shadow-lg">
+                                <div style={{ height: '300px' }}>
+                                    <canvas ref={chartRef}></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<GymTrackerPage />);
+    </script>
+</body>
+</html>
